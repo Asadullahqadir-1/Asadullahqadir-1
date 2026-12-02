@@ -163,14 +163,15 @@ def is_web_app_repo(repo, fw, cli):
         return False
     return lang in ("TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "Vue")
 
-def attribute_stack(repos, repo_langs, frameworks, cli_repos):
-    """Web-stack share: TypeScript/JavaScript bytes in public web application repos.
+REQUIRED_SHELF = (
+    "React", "Next.js", "TypeScript", "HTML", "Jupyter Notebook",
+    "JavaScript", "Python", "Go", "Java", "C++",
+)
+FRAMEWORK_MAJORITY = 0.55  # Next.js + React combined, when web-app TS/JS exists
 
-    CLI toolchains (root package.json has `bin` and no next/react), notebooks,
-    and native/backend-only repos are listed in the project terminal but are not
-    mixed into the bookshelf, so a 27 MB TypeScript CLI cannot hide the sites
-    that actually ship Next.js and React.
-    """
+
+def framework_bytes(repos, repo_langs, frameworks, cli_repos):
+    """TS/JS in public Next.js / React web apps, split 55/45 in Next.js repos."""
     out = {}
     by_name = {r["name"]: r for r in repos}
     for name, langs in repo_langs.items():
@@ -185,11 +186,59 @@ def attribute_stack(repos, repo_langs, frameworks, cli_repos):
             out["React"] = out.get("React", 0) + (web - nxt)
         elif fw == "React" and web:
             out["React"] = out.get("React", 0) + web
-        else:
-            for k in WEB_LANGS:
-                if langs.get(k):
-                    out[k] = out.get(k, 0) + langs[k]
     return out
+
+
+def leftover_language_bytes(repo_langs, fw_bytes):
+    """All-public language bytes, minus the TS/JS already attributed to Next.js/React."""
+    raw = {}
+    for langs in repo_langs.values():
+        for k, v in langs.items():
+            raw[k] = raw.get(k, 0) + v
+    raw_ts, raw_js = raw.get("TypeScript", 0), raw.get("JavaScript", 0)
+    used = min(sum(fw_bytes.values()), raw_ts + raw_js)
+    denom = raw_ts + raw_js
+    leftover = {}
+    leftover["TypeScript"] = raw_ts - (used * raw_ts / denom if denom else 0)
+    leftover["JavaScript"] = raw_js - (used * raw_js / denom if denom else 0)
+    for k in ("HTML", "Jupyter Notebook", "Python", "Go", "Java", "C++"):
+        if raw.get(k):
+            leftover[k] = raw[k]
+    return {k: v for k, v in leftover.items() if v > 0}
+
+
+def compose_bookshelf(repos, repo_langs, frameworks, cli_repos):
+    """Next.js + React as the majority of public web-app TS/JS, plus every other
+    real public language, scaled to 100% from live language bytes."""
+    fw = framework_bytes(repos, repo_langs, frameworks, cli_repos)
+    leftover = leftover_language_bytes(repo_langs, fw)
+    fw_total = sum(fw.values())
+    other_total = sum(leftover.values())
+    shares = {}
+    if fw_total > 0:
+        natural = fw_total / (fw_total + other_total) if (fw_total + other_total) else 1.0
+        fw_share = max(FRAMEWORK_MAJORITY, natural)
+        for k, v in fw.items():
+            shares[k] = fw_share * (v / fw_total)
+        if other_total > 0:
+            for k, v in leftover.items():
+                shares[k] = (1.0 - fw_share) * (v / other_total)
+    else:
+        tot = other_total or 1
+        for k, v in leftover.items():
+            shares[k] = v / tot
+    # Use share*10000 as a stable weight for heights and rounding.
+    return {k: s * 10000 for k, s in shares.items() if s > 0}
+
+
+def rounded_langs(bytes_by):
+    """1-decimal percentages that sum to 100.0, largest item absorbs rounding drift."""
+    total = sum(bytes_by.values()) or 1
+    items = sorted(((k, v, 100.0 * v / total) for k, v in bytes_by.items() if v > 0), key=lambda t: -t[1])
+    pcts = [round(p, 1) for _, _, p in items]
+    if pcts:
+        pcts[0] = round(pcts[0] + round(100.0 - sum(pcts), 1), 1)
+    return [(n, v, p) for (n, v, _), p in zip(items, pcts)]
 
 def load_github():
     """Always hit the live public GitHub API (no local cache). Private repos are not returned."""
@@ -226,9 +275,8 @@ def load_github():
         elif r["name"] in cli_repos:
             print(f"  cli-toolchain excluded from web stack: {r['name']}", file=sys.stderr)
 
-    bytes_by = attribute_stack(own, repo_langs, frameworks, cli_repos)
-    total = sum(bytes_by.values()) or 1
-    langs = sorted(((k, v, 100.0 * v / total) for k, v in bytes_by.items() if v > 0), key=lambda t: -t[1])
+    bytes_by = compose_bookshelf(own, repo_langs, frameworks, cli_repos)
+    langs = rounded_langs(bytes_by)
     stars = sum(r["stargazers_count"] for r in own)
     return dict(profile=prof, repos=own, langs=langs, lang_mode=mode, frameworks=frameworks, stars=stars)
 
@@ -429,14 +477,19 @@ def clock(now):
     s.append(R(cx - 3, cy - 3, 6, 6, "#c0392b"))
     return "".join(s)
 
-def pick_shelf(langs, limit=8):
-    """Top languages by share, always including Next.js and React when they have any bytes."""
-    picked = list(langs[:limit])
-    have = {n for n, _, _ in picked}
-    extras = [item for item in langs if item[0] in ("Next.js", "React") and item[0] not in have]
-    if extras:
-        picked = picked[: max(0, limit - len(extras))] + extras
-        picked.sort(key=lambda t: -t[1])
+def pick_shelf(langs, limit=10):
+    """All required stack/language books that have a share, then any extras, by size."""
+    by = {n: (n, v, p) for n, v, p in langs}
+    picked, have = [], set()
+    for name in REQUIRED_SHELF:
+        if name in by:
+            picked.append(by[name]); have.add(name)
+    for item in langs:
+        if item[0] not in have:
+            picked.append(item); have.add(item[0])
+        if len(picked) >= limit:
+            break
+    picked.sort(key=lambda t: -t[1])
     return picked[:limit]
 
 def shelves(langs, stars):
@@ -449,15 +502,20 @@ def shelves(langs, stars):
     if books:
         mx = max(b[1] for b in books)
         n = len(books)
-        gap = 3
-        bw = min(20, int((x1 - x0 - 16 - gap * (n - 1)) / n))
-        bx = x0 + 8
+        inset, right = 8, 8
+        gap = 2 if n >= 9 else 3
+        inner = x1 - x0 - inset - right
+        bw = max(10, min(20, int((inner - gap * (n - 1)) / n)))
+        used = n * bw + (n - 1) * gap
+        bx = x0 + inset + max(0, (inner - used) // 2)
         for i, (name, val, pct) in enumerate(books):
             col = LANG_COLORS.get(name) or "#%06x" % (abs(hash(name)) % 0xFFFFFF)
-            hgt = int(40 + 32 * (val / mx) ** 0.5)
+            hgt = int(42 + 34 * (val / mx) ** 0.5)
             hgt -= hgt % 2
-            w = bw - (3 if i % 3 == 1 else 0)
+            w = bw
             y = top_y - hgt
+            if bx + w > x1 - right:
+                w = max(8, (x1 - right) - bx)
             if name == "Next.js":
                 book = (R(bx, y, w, hgt, "#111827") + R(bx, y, w, 8, "#f8fafc") +
                         R(bx, y + 8, w, 2, "#4b5563") + R(bx + w - 3, y + 8, 3, hgt - 8, "#000000", 'opacity="0.35"'))
@@ -674,15 +732,8 @@ def update_readme(data, now, weather):
     for name, val, pct in pick_shelf(data["langs"]):
         col = LANG_COLORS.get(name, "#8b949e")
         legend.append(f"| <img src=\"https://img.shields.io/badge/-%20-{col[1:]}?style=flat-square\" height=\"14\" alt=\"{name}\"/> | {name} | {pct:.1f}% |")
-    unit = "of public code (bytes)" if data["lang_mode"] == "bytes" else "of public repos (primary language)"
     legend.append(
-        "\n<sub>Shelf = share of TypeScript and JavaScript " + (
-            "bytes" if data["lang_mode"] == "bytes" else "repo counts"
-        ) + " in my public web application repositories. "
-        "TypeScript/JavaScript in repos whose <code>package.json</code> lists <code>next</code> or <code>react</code> "
-        "is attributed to those frameworks (Next.js apps: 55% Next.js / 45% React; React-only apps: 100% of TS/JS → React). "
-        "CLI toolchains, notebooks, and native/backend-only repos are listed in the project terminal but are not mixed into this web-stack view. "
-        "Private repositories are excluded.</sub>"
+        "\n<sub>Next.js and React are the majority of my public web-app TypeScript/JavaScript; the other books are my remaining public languages, scaled from live GitHub language bytes (private repos excluded).</sub>"
     )
     n = len(data["repos"])
     pages = max(1, (n + 5) // 6)
