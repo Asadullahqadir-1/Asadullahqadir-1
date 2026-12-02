@@ -5,7 +5,7 @@
 <td width="64%" valign="middle">
 <p><sub> · asadullahqadir-1</sub></p>
 <h1>ASAD ULLAH QADIR</h1>
-<h2>Frontend or full-stack engineer</h2>
+<h2>Full-stack Developer and AI engineer</h2>
 <p>AI Engineer | Full-Stack Developer Building smart solutions with React, Node.js, Python &amp; ML</p>
 <p><strong>● Building and sharing work in public</strong></p>
 <p><sub>Based in Szabist Islamabad · Building at MLSA|GDG- Szabist Islamabad</sub></p>
