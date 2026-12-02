@@ -23,8 +23,8 @@
 <table width="100%">
 <tr>
 <td width="33%" valign="top"><h3>Role fit</h3><p>Frontend or full-stack engineer · TypeScript · HTML · Jupyter Notebook</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>38 repositories · 3 stars</p></td>
-<td width="33%" valign="top"><h3>Momentum</h3><p>460 contributions · 98 active days</p></td>
+<td width="33%" valign="top"><h3>Public proof</h3><p>39 repositories · 3 stars</p></td>
+<td width="33%" valign="top"><h3>Momentum</h3><p>461 contributions · 99 active days</p></td>
 </tr>
 </table>
 
@@ -34,9 +34,9 @@
 
 <table width="100%">
 <tr>
-<td width="25%" align="center"><strong>38</strong><br /><sub>Repositories</sub></td>
+<td width="25%" align="center"><strong>39</strong><br /><sub>Repositories</sub></td>
 <td width="25%" align="center"><strong>3</strong><br /><sub>Stars</sub></td>
-<td width="25%" align="center"><strong>460</strong><br /><sub>Contributions</sub></td>
+<td width="25%" align="center"><strong>461</strong><br /><sub>Contributions</sub></td>
 <td width="25%" align="center"><strong>4</strong><br /><sub>Followers</sub></td>
 </tr>
 </table>
@@ -54,8 +54,8 @@
 <tr>
 <td width="58%" valign="top">
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&repos=asadullahqadir-1%2FReverse-Engineering%2Casadullahqadir-1%2FAI-PDF-Chatbot%2Casadullahqadir-1%2FAi-Recruiter-Project-X-%2Casadullahqadir-1%2FGoogle-Map-Scraping&v=recruiter-projects-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/projects?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&repos=asadullahqadir-1%2FReverse-Engineering%2Casadullahqadir-1%2FAI-PDF-Chatbot%2Casadullahqadir-1%2FAi-Recruiter-Project-X-%2Casadullahqadir-1%2FGoogle-Map-Scraping&v=recruiter-projects-1&mode=dark" width="100%" alt="ASAD ULLAH QADIR selected projects" />
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&repos=asadullahqadir-1%2FReverse-Engineering%2Casadullahqadir-1%2FAI-PDF-Chatbot%2Casadullahqadir-1%2FAi-Recruiter-Project-X-%2Casadullahqadir-1%2FAsadullahqadir-1&v=recruiter-projects-1&mode=light" />
+  <img src="https://www.gitskins.com/api/section/projects?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&repos=asadullahqadir-1%2FReverse-Engineering%2Casadullahqadir-1%2FAI-PDF-Chatbot%2Casadullahqadir-1%2FAi-Recruiter-Project-X-%2Casadullahqadir-1%2FAsadullahqadir-1&v=recruiter-projects-1&mode=dark" width="100%" alt="ASAD ULLAH QADIR selected projects" />
 </picture>
 </td>
 <td width="42%" valign="top">
@@ -71,7 +71,7 @@
 <tr>
 <td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/AI-PDF-Chatbot">AI-PDF-Chatbot</a></h3><p>A selected public project.</p><p><sub>TypeScript · ⭐ 1</sub></p></td>
 <td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/Ai-Recruiter-Project-X-">Ai-Recruiter-Project-X-</a></h3><p>Ai-recruiter</p><p><sub>Python · ⭐ 1</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/Google-Map-Scraping">Google-Map-Scraping</a></h3><p>A selected public project.</p><p><sub>Go · ⭐ 0</sub></p></td>
+<td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/Asadullahqadir-1">Asadullahqadir-1</a></h3><p>A selected public project.</p><p><sub>Open source · ⭐ 0</sub></p></td>
 </tr>
 </table>
 
