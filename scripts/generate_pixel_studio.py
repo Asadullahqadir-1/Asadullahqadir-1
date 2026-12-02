@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Generate the "Pixel Studio" animated GitHub profile SVG (and refresh README sections).
 
-Pure Python 3 standard library. Uses only real data:
-  * GitHub public API  -> display name, repos, languages, recent commits
+Pure Python 3 standard library. Uses only live public GitHub data:
+  * GitHub public API  -> display name, public non-fork repos, languages, frameworks
   * Open-Meteo API     -> live Karachi weather (no API key)
   * zoneinfo           -> current Asia/Karachi time
+Private repositories (and the profile repo itself) are never included.
 
 Usage:
   python3 scripts/generate_pixel_studio.py
@@ -13,7 +14,7 @@ Env:
   GH_USER       GitHub login (default: Asadullahqadir-1)
   GITHUB_TOKEN  optional, raises the API rate limit (set automatically in Actions)
 """
-import argparse, datetime as dt, json, math, os, re, sys, urllib.request, urllib.error
+import argparse, base64, datetime as dt, json, math, os, re, subprocess, sys, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,8 +23,9 @@ LAT, LON = 24.8607, 67.0011  # Karachi
 W, H = 840, 480
 
 LANG_COLORS = {
+    "Next.js": "#111827", "React": "#61dafb",
     "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "CSS": "#663399", "HTML": "#e34c26",
-    "Python": "#3572A5", "Jupyter Notebook": "#DA5B0B", "Go": "#00ADD8", "C++": "#f34b7d",
+    "Python": "#3572a5", "Jupyter Notebook": "#DA5B0B", "Go": "#00ADD8", "C++": "#f34b7d",
     "C": "#555555", "Java": "#b07219", "Shell": "#89e051", "PHP": "#4F5D95", "Rust": "#dea584",
     "Dart": "#00B4AB", "Kotlin": "#A97BFF", "Swift": "#F05138", "SCSS": "#c6538c", "Ruby": "#701516",
     "C#": "#178600", "Vue": "#41b883", "Dockerfile": "#384d54", "Lua": "#000080", "R": "#198CE7",
@@ -39,48 +41,196 @@ def http_json(url, timeout=20):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
 
-def gh(path):
-    return http_json("https://api.github.com/" + path)
+def _gh_cli(path):
+    """Use the GitHub CLI if it is authenticated (no token is printed)."""
+    try:
+        p = subprocess.run(["gh", "api", path], capture_output=True, timeout=45)
+    except FileNotFoundError:
+        return None, "no-gh"
+    if p.returncode != 0:
+        err = (p.stderr or p.stdout or b"").decode("utf-8", "replace")
+        if "404" in err or "Not Found" in err:
+            return None, 404
+        return None, err.strip()[:240] or p.returncode
+    out = p.stdout.decode("utf-8").strip()
+    return (json.loads(out) if out else None), 200
+
+def gh(path, optional=False):
+    tok = os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        data, status = _gh_cli(path)
+        if status == 200:
+            return data
+        if optional or status == 404:
+            return None
+        if status != "no-gh":
+            if optional:
+                return None
+            raise RuntimeError(f"gh api {path} failed: {status}")
+    try:
+        return http_json("https://api.github.com/" + path)
+    except urllib.error.HTTPError as e:
+        if optional and e.code in (404, 409, 403):
+            return None
+        raise
 
 # ---------------------------------------------------------------- data
+# TS/JS bytes in a Next.js repo are split between the two frameworks (deterministic).
+NEXT_OF_NEXT_REPO = 0.55
+WEB_LANGS = ("TypeScript", "JavaScript")
+SKIP_REPOS = {USER.lower(), "speedxtracking"}
+
+def detect_framework(repo, cli_repos=None):
+    """Return 'Next.js', 'React', or None from package.json (preferred) or the description."""
+    desc = (repo.get("description") or "")
+    lang = repo.get("language") or ""
+    probe = lang in ("TypeScript", "JavaScript") or "next" in desc.lower() or "react" in desc.lower()
+    if probe:
+        pkg_paths = [
+            "package.json",
+            "frontend/package.json",
+            "web/package.json",
+            "app/package.json",
+            "client/package.json",
+            "apps/web/package.json",
+        ]
+        # A docs/marketing site inside a CLI monorepo must not re-tag the whole repo.
+        root_pkg = None
+        found = None
+        for rel in pkg_paths:
+            data = gh(f"repos/{USER}/{repo['name']}/contents/{rel}", optional=True)
+            if not (data and data.get("content")):
+                continue
+            try:
+                pkg = json.loads(base64.b64decode(data["content"]).decode("utf-8", "replace"))
+            except Exception:
+                continue
+            if rel == "package.json":
+                root_pkg = pkg
+                if cli_repos is not None and is_cli_toolchain(pkg):
+                    cli_repos.add(repo["name"])
+            deps = {}
+            for k in ("dependencies", "devDependencies", "peerDependencies"):
+                deps.update(pkg.get(k) or {})
+            tag = "Next.js" if "next" in deps else ("React" if ("react" in deps or "react-dom" in deps) else None)
+            if tag:
+                if rel == "package.json":
+                    return tag
+                found = found or tag
+        if found:
+            # Workspace app (e.g. frontend/ with Next.js) — count it.
+            # Skip if the root package is clearly a CLI/tool with no workspaces.
+            if root_pkg and root_pkg.get("bin") and not root_pkg.get("workspaces"):
+                found = None
+            if found:
+                return found
+        for cfg in ("next.config.js", "next.config.mjs", "next.config.ts",
+                    "frontend/next.config.js", "frontend/next.config.mjs", "frontend/next.config.ts"):
+            if gh(f"repos/{USER}/{repo['name']}/contents/{cfg}", optional=True):
+                return "Next.js"
+    low = desc.lower()
+    if "next.js" in low or "nextjs" in low:
+        return "Next.js"
+    if re.search(r"\breact\b", desc, re.I):
+        return "React"
+    return None
+
+NON_WEB_LANGS = {
+    "Jupyter Notebook", "Python", "Go", "C++", "C", "Java", "Rust", "Swift",
+    "Kotlin", "Shell", "Makefile", "Assembly", "Objective-C", "C#", "PHP",
+    "TeX", "Solidity", "Batchfile", "VBScript", "PowerShell", "PLpgSQL",
+    "Linker Script", "Go Template", "Dockerfile",
+}
+
+def is_cli_toolchain(pkg):
+    """Root package.json is a CLI/tool (has bin) and is not a Next/React app."""
+    if not pkg:
+        return False
+    deps = {}
+    for k in ("dependencies", "devDependencies", "peerDependencies"):
+        deps.update(pkg.get(k) or {})
+    if "next" in deps or "react" in deps or "react-dom" in deps:
+        return False
+    return bool(pkg.get("bin"))
+
+def is_web_app_repo(repo, fw, cli):
+    if cli:
+        return False
+    if fw in ("Next.js", "React"):
+        return True
+    lang = repo.get("language") or ""
+    if lang in NON_WEB_LANGS:
+        return False
+    return lang in ("TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "Vue")
+
+def attribute_stack(repos, repo_langs, frameworks, cli_repos):
+    """Web-stack share: TypeScript/JavaScript bytes in public web application repos.
+
+    CLI toolchains (root package.json has `bin` and no next/react), notebooks,
+    and native/backend-only repos are listed in the project terminal but are not
+    mixed into the bookshelf, so a 27 MB TypeScript CLI cannot hide the sites
+    that actually ship Next.js and React.
+    """
+    out = {}
+    by_name = {r["name"]: r for r in repos}
+    for name, langs in repo_langs.items():
+        repo = by_name.get(name) or {"name": name, "language": None}
+        fw = frameworks.get(name)
+        if not is_web_app_repo(repo, fw, name in cli_repos):
+            continue
+        web = sum(langs.get(k, 0) for k in WEB_LANGS)
+        if fw == "Next.js" and web:
+            nxt = int(round(web * NEXT_OF_NEXT_REPO))
+            out["Next.js"] = out.get("Next.js", 0) + nxt
+            out["React"] = out.get("React", 0) + (web - nxt)
+        elif fw == "React" and web:
+            out["React"] = out.get("React", 0) + web
+        else:
+            for k in WEB_LANGS:
+                if langs.get(k):
+                    out[k] = out.get(k, 0) + langs[k]
+    return out
+
 def load_github():
+    """Always hit the live public GitHub API (no local cache). Private repos are not returned."""
     prof = gh(f"users/{USER}")
-    repos = gh(f"users/{USER}/repos?per_page=100&sort=pushed")
-    own = [r for r in repos if not r["fork"] and r["name"].lower() != USER.lower()]
-    # languages: bytes per repo (falls back to primary-language repo counts if rate limited)
-    bytes_by_lang, mode = {}, "bytes"
+    repos = gh(f"users/{USER}/repos?per_page=100&sort=pushed") or []
+    own = [r for r in repos
+           if not r.get("fork") and not r.get("private")
+           and r["name"].lower() not in SKIP_REPOS]
+    repo_langs, mode = {}, "bytes"
     try:
         for r in own:
-            if r.get("size", 0) == 0 or not r.get("language"):
+            if r.get("size", 0) == 0:
+                repo_langs[r["name"]] = {}
                 continue
-            for k, v in gh(f"repos/{USER}/{r['name']}/languages").items():
-                bytes_by_lang[k] = bytes_by_lang.get(k, 0) + v
-    except Exception as e:  # rate limit etc.
+            data = gh(f"repos/{USER}/{r['name']}/languages", optional=True)
+            repo_langs[r["name"]] = data or {}
+        if not any(repo_langs.values()):
+            raise RuntimeError("no language bytes returned")
+    except Exception as e:
         print("language bytes unavailable, using repo counts:", e, file=sys.stderr)
-        bytes_by_lang, mode = {}, "repos"
+        mode = "repos"
+        repo_langs = {}
         for r in own:
             if r.get("language"):
-                bytes_by_lang[r["language"]] = bytes_by_lang.get(r["language"], 0) + 1
-    total = sum(bytes_by_lang.values()) or 1
-    langs = sorted(((k, v, 100.0 * v / total) for k, v in bytes_by_lang.items()), key=lambda t: -t[1])
-    # recent commits authored by the user, across the most recently pushed repos
-    commits = []
-    for r in own[:5]:
-        try:
-            for c in gh(f"repos/{USER}/{r['name']}/commits?per_page=10"):
-                au = (c.get("author") or {}).get("login", "")
-                if au.lower() != USER.lower():
-                    continue
-                commits.append({
-                    "sha": c["sha"], "repo": r["name"],
-                    "msg": c["commit"]["message"].split("\n")[0].strip(),
-                    "date": c["commit"]["author"]["date"],
-                })
-        except Exception as e:
-            print("commits unavailable for", r["name"], e, file=sys.stderr)
-    commits.sort(key=lambda c: c["date"], reverse=True)
+                repo_langs[r["name"]] = {r["language"]: 1}
+
+    frameworks = {}
+    cli_repos = set()
+    for r in own:
+        fw = detect_framework(r, cli_repos)
+        if fw:
+            frameworks[r["name"]] = fw
+            print(f"  framework {r['name']}: {fw}", file=sys.stderr)
+        elif r["name"] in cli_repos:
+            print(f"  cli-toolchain excluded from web stack: {r['name']}", file=sys.stderr)
+
+    bytes_by = attribute_stack(own, repo_langs, frameworks, cli_repos)
+    total = sum(bytes_by.values()) or 1
+    langs = sorted(((k, v, 100.0 * v / total) for k, v in bytes_by.items() if v > 0), key=lambda t: -t[1])
     stars = sum(r["stargazers_count"] for r in own)
-    return dict(profile=prof, repos=own, langs=langs, lang_mode=mode, commits=commits[:8], stars=stars)
+    return dict(profile=prof, repos=own, langs=langs, lang_mode=mode, frameworks=frameworks, stars=stars)
 
 WMO = {0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog",
        51: "Drizzle", 53: "Drizzle", 55: "Drizzle", 56: "Freezing drizzle", 57: "Freezing drizzle",
@@ -279,13 +429,23 @@ def clock(now):
     s.append(R(cx - 3, cy - 3, 6, 6, "#c0392b"))
     return "".join(s)
 
+def pick_shelf(langs, limit=8):
+    """Top languages by share, always including Next.js and React when they have any bytes."""
+    picked = list(langs[:limit])
+    have = {n for n, _, _ in picked}
+    extras = [item for item in langs if item[0] in ("Next.js", "React") and item[0] not in have]
+    if extras:
+        picked = picked[: max(0, limit - len(extras))] + extras
+        picked.sort(key=lambda t: -t[1])
+    return picked[:limit]
+
 def shelves(langs, stars):
     x0, x1 = 636, 812
     s = []
     # top shelf (books)
     top_y = 196
     s.append(R(x0, top_y, x1 - x0, 8, "#6b4423") + R(x0, top_y, x1 - x0, 2, "#8a5a2e") + R(x0 + 6, top_y + 8, 6, 8, "#523218") + R(x1 - 12, top_y + 8, 6, 8, "#523218"))
-    books = langs[:8]
+    books = pick_shelf(langs)
     if books:
         mx = max(b[1] for b in books)
         n = len(books)
@@ -298,9 +458,18 @@ def shelves(langs, stars):
             hgt -= hgt % 2
             w = bw - (3 if i % 3 == 1 else 0)
             y = top_y - hgt
-            s.append(f"<g><title>{escape(name)} {pct:.1f}%</title>" + R(bx, y, w, hgt, col) + R(bx, y, 3, hgt, "#ffffff", 'opacity="0.18"') +
-                     R(bx + w - 3, y, 3, hgt, "#000000", 'opacity="0.22"') + R(bx, y + 6, w, 3, "#ffffff", 'opacity="0.35"') +
-                     R(bx, y + hgt - 9, w, 3, "#ffffff", 'opacity="0.35"') + "</g>")
+            if name == "Next.js":
+                book = (R(bx, y, w, hgt, "#111827") + R(bx, y, w, 8, "#f8fafc") +
+                        R(bx, y + 8, w, 2, "#4b5563") + R(bx + w - 3, y + 8, 3, hgt - 8, "#000000", 'opacity="0.35"'))
+            elif name == "React":
+                book = (R(bx, y, w, hgt, "#61dafb") + R(bx, y, 3, hgt, "#e0f9ff") +
+                        R(bx + w - 3, y, 3, hgt, "#21a1c4") + R(bx, y + 7, w, 4, "#21a1c4") +
+                        R(bx, y + hgt - 11, w, 4, "#21a1c4"))
+            else:
+                book = (R(bx, y, w, hgt, col) + R(bx, y, 3, hgt, "#ffffff", 'opacity="0.18"') +
+                        R(bx + w - 3, y, 3, hgt, "#000000", 'opacity="0.22"') + R(bx, y + 6, w, 3, "#ffffff", 'opacity="0.35"') +
+                        R(bx, y + hgt - 9, w, 3, "#ffffff", 'opacity="0.35"'))
+            s.append(f"<g><title>{escape(name)} {pct:.1f}%</title>" + book + "</g>")
             bx += w + gap
     # bottom shelf (trophies)
     by = 292
@@ -323,7 +492,24 @@ def shelves(langs, stars):
         s.append(R(cube_x, by - 16, 16, 16, gold) + R(cube_x, by - 16, 16, 4, "#f2d46a") + R(cube_x + 12, by - 16, 4, 16, goldd))
     return "".join(s)
 
-def desk_and_monitor(commits):
+def repo_tag(repo, frameworks):
+    fw = frameworks.get(repo["name"])
+    if fw:
+        return fw
+    lang = repo.get("language") or ""
+    if lang == "Jupyter Notebook":
+        return "Jupyter"
+    return lang
+
+def fit_terminal_line(name, tag, width=42):
+    tag = tag or ""
+    budget = width - (len(tag) + 2 if tag else 0)
+    if len(name) > budget:
+        name = name[: max(1, budget - 1)].rstrip() + "…"
+    return name, tag
+
+def desk_and_monitor(repos, frameworks):
+    """Coded terminal slideshow: `$ ls ~/projects` with hard-cut page swaps (no fades)."""
     s = []
     # desk legs, chair, top, apron
     s.append(R(188, 374, 14, 96, "#3b2512") + R(668, 374, 14, 96, "#3b2512"))
@@ -336,30 +522,51 @@ def desk_and_monitor(commits):
     s.append(R(276, 116, 288, 170, "none", 'stroke="#05080f" stroke-width="2"'))
     s.append(R(412, 292, 16, 4, "#6a728f"))  # power led strip
     s.append(R(418, 294, 4, 2, "#4ade80"))
-    # terminal
-    lines = [("$ git log --oneline", "#56d364")]
-    for c in commits[:7]:
-        msg = c["msg"]
-        maxm = 44 - 8
-        if len(msg) > maxm:
-            msg = msg[:maxm - 1].rstrip() + "…"
-        lines.append((f'{c["sha"][:7]} {msg}', "#4ade80"))
-    lines = lines[:8]
-    ty = 134
-    t = ['<g font-family="DejaVu Sans Mono, Menlo, Consolas, Courier New, monospace" font-size="10" xml:space="preserve">']
-    for i, (txt, col) in enumerate(lines):
+
+    per_page = 6
+    items = list(repos)
+    n_slides = max(1, (len(items) + per_page - 1) // per_page)
+    hold = 4  # seconds per slide; instant discrete swap, no fade
+    dur = n_slides * hold
+    ty, lh = 134, 17
+    # clip terminal text so nothing paints over the bezel
+    s.append('<clipPath id="term"><rect x="276" y="116" width="288" height="170"/></clipPath>')
+    s.append('<g clip-path="url(#term)" font-family="DejaVu Sans Mono, Menlo, Consolas, Courier New, monospace" font-size="10" xml:space="preserve">')
+    for i in range(n_slides):
+        page = items[i * per_page:(i + 1) * per_page]
         if i == 0:
-            t.append(f'<text x="288" y="{ty}" fill="{col}" font-weight="bold">{escape(txt)}</text>')
+            opacity, anim = "1", f'<animate attributeName="opacity" calcMode="discrete" values="1;0;0" keyTimes="0;{1 / n_slides:.6f};1" dur="{dur}s" repeatCount="indefinite"/>'
+        elif i == n_slides - 1:
+            opacity, anim = "0", f'<animate attributeName="opacity" calcMode="discrete" values="0;1;1" keyTimes="0;{i / n_slides:.6f};1" dur="{dur}s" repeatCount="indefinite"/>'
         else:
-            sha, rest = txt[:7], txt[8:]
-            t.append(f'<text x="288" y="{ty + i * 18}" fill="#f2cc60">{sha}</text><text x="{288 + 8 * 6.02:.1f}" y="{ty + i * 18}" fill="{col}">{escape(rest)}</text>')
-    cy = ty + len(lines) * 18
-    t.append(f'<text x="288" y="{cy}" fill="#56d364" font-weight="bold">$</text>')
-    t.append(f'<rect x="300" y="{cy - 9}" width="6" height="11" fill="#4ade80"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
-    t.append("</g>")
-    s.append("".join(t))
+            opacity, anim = "0", f'<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;{i / n_slides:.6f};{(i + 1) / n_slides:.6f};1" dur="{dur}s" repeatCount="indefinite"/>'
+        parts = [f'<g opacity="{opacity}">{anim}']
+        parts.append(f'<text x="288" y="{ty}" fill="#56d364" font-weight="bold">$ ls ~/projects</text>')
+        parts.append(f'<text x="548" y="{ty}" fill="#8a93ad" text-anchor="end">[{i + 1}/{n_slides}]</text>')
+        for j, repo in enumerate(page):
+            name, tag = fit_terminal_line(repo["name"], repo_tag(repo, frameworks))
+            y = ty + (j + 1) * lh
+            parts.append(f'<text x="288" y="{y}" fill="#f2cc60">{escape(name)}</text>')
+            if tag:
+                tx = 288 + (len(name) + 2) * 6.02
+                parts.append(f'<text x="{tx:.1f}" y="{y}" fill="#4ade80">{escape(tag)}</text>')
+        # blinking cursor on the first (static) slide only would vanish on later pages;
+        # keep a quiet prompt line on every page, in the same coded style.
+        cy = ty + (len(page) + 1) * lh
+        parts.append(f'<text x="288" y="{cy}" fill="#56d364" font-weight="bold">$</text>')
+        parts.append(f'<rect x="300" y="{cy - 9}" width="6" height="11" fill="#4ade80"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/></rect>')
+        # page dots
+        dot_w, gap = 4, 5
+        total_w = n_slides * dot_w + (n_slides - 1) * gap
+        dx0 = 276 + (288 - total_w) / 2
+        dy = 272
+        for k in range(n_slides):
+            fill = "#56d364" if k == i else "#2a3548"
+            parts.append(R(dx0 + k * (dot_w + gap), dy, dot_w, dot_w, fill))
+        parts.append("</g>")
+        s.append("".join(parts))
+    s.append("</g>")
     s.append(R(276, 116, 288, 170, "#ffffff", 'opacity="0.03"'))
-    s.append(R(276, 200, 288, 2, "#000000", 'opacity="0.12"'))
     # desk top / apron
     s.append(R(150, 334, 560, 10, "#6b4423") + R(150, 334, 560, 3, "#8a5a2e") + R(160, 344, 540, 32, "#523218") + R(160, 344, 540, 3, "#3b2512"))
     s.append(R(170, 356, 120, 3, "#3b2512", 'opacity="0.5"') + R(560, 356, 120, 3, "#3b2512", 'opacity="0.5"'))
@@ -444,7 +651,7 @@ def build_svg(data, weather, now):
     parts.append(plaque + txt)
     parts.append(clock(now))
     parts.append(shelves(data["langs"], data["stars"]))
-    parts.append(desk_and_monitor(data["commits"]))
+    parts.append(desk_and_monitor(data["repos"], data.get("frameworks") or {}))
     parts.append(cat())
     parts.append("</g>")
     parts.append(f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="17" fill="none" stroke="#0d1117" stroke-width="3"/>'
@@ -462,20 +669,27 @@ def update_readme(data, now, weather):
         return
     txt = open(path, encoding="utf-8").read()
     prof = data["profile"]
-    # language legend
-    legend = ["| Book | Language | Share |", "| :-: | :-- | --: |"]
-    for name, val, pct in data["langs"][:8]:
+    # stack / language legend
+    legend = ["| Book | Stack / Language | Share |", "| :-: | :-- | --: |"]
+    for name, val, pct in pick_shelf(data["langs"]):
         col = LANG_COLORS.get(name, "#8b949e")
         legend.append(f"| <img src=\"https://img.shields.io/badge/-%20-{col[1:]}?style=flat-square\" height=\"14\" alt=\"{name}\"/> | {name} | {pct:.1f}% |")
     unit = "of public code (bytes)" if data["lang_mode"] == "bytes" else "of public repos (primary language)"
-    legend.append(f"\n<sub>Shelf = share {unit} across my public, non-fork repositories.</sub>")
-    # commits
-    cl = []
-    for c in data["commits"][:5]:
-        m = c["msg"].replace("|", "\\|")
-        if len(m) > 110:
-            m = m[:109].rstrip() + "…"
-        cl.append(f"- [`{c['sha'][:7]}`](https://github.com/{USER}/{c['repo']}/commit/{c['sha']}) **{c['repo']}** — {m} <sub>({fmt_date(c['date'])})</sub>")
+    legend.append(
+        "\n<sub>Shelf = share of TypeScript and JavaScript " + (
+            "bytes" if data["lang_mode"] == "bytes" else "repo counts"
+        ) + " in my public web application repositories. "
+        "TypeScript/JavaScript in repos whose <code>package.json</code> lists <code>next</code> or <code>react</code> "
+        "is attributed to those frameworks (Next.js apps: 55% Next.js / 45% React; React-only apps: 100% of TS/JS → React). "
+        "CLI toolchains, notebooks, and native/backend-only repos are listed in the project terminal but are not mixed into this web-stack view. "
+        "Private repositories are excluded.</sub>"
+    )
+    n = len(data["repos"])
+    pages = max(1, (n + 5) // 6)
+    cl = [
+        f"The monitor runs <code>$ ls ~/projects</code> and pages through all **{n}** public, non-fork repositories "
+        f"({pages} terminal pages, hard-cut). Names are tagged with the detected stack (Next.js / React) or the primary language."
+    ]
     # repos
     rows = ["| Repository | Language | ★ | Last push |", "| :-- | :-- | --: | :-- |"]
     for r in data["repos"][:6]:
@@ -516,8 +730,9 @@ def main():
     if not a.no_readme:
         update_readme(data, now, weather)
     print(f"wrote {a.out} ({len(svg)} bytes) · {now:%Y-%m-%d %H:%M} PKT · weather {weather}")
-    print("langs:", [(n, round(p, 1)) for n, _, p in data["langs"][:8]])
-    print("commits:", [(c["sha"][:7], c["msg"][:50]) for c in data["commits"][:5]])
+    print("langs:", [(n, round(p, 1)) for n, _, p in data["langs"]])
+    print("frameworks:", data.get("frameworks"))
+    print("projects:", len(data["repos"]))
 
 if __name__ == "__main__":
     main()
