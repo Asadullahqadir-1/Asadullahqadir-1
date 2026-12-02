@@ -19,10 +19,10 @@ MLSA | GDG — Szabist Islamabad
 <!--PS:LANGS:START-->
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
-| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 36.5% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 30.6% |
-| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 28.2% |
-| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 4.8% |
+| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 45.2% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 33.8% |
+| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 15.2% |
+| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 5.7% |
 
 <sub>Shelf = share of TypeScript and JavaScript bytes in my public web application repositories. TypeScript/JavaScript in repos whose <code>package.json</code> lists <code>next</code> or <code>react</code> is attributed to those frameworks (Next.js apps: 55% Next.js / 45% React; React-only apps: 100% of TS/JS → React). CLI toolchains, notebooks, and native/backend-only repos are listed in the project terminal but are not mixed into this web-stack view. Private repositories are excluded.</sub>
 <!--PS:LANGS:END-->
@@ -49,7 +49,7 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **37** publi
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-03 04:38 PKT · 37 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-03 04:43 PKT · 37 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
