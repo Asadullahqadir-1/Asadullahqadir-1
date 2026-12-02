@@ -19,9 +19,9 @@ MLSA | GDG — Szabist Islamabad
 <!--PS:LANGS:START-->
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
-| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 31.0% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 25.4% |
-| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 24.0% |
+| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 41.1% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 25.5% |
+| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 13.8% |
 | <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 8.5% |
 | <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.3% |
 | <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 2.7% |
@@ -55,7 +55,7 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **37** publi
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-03 04:38 PKT · 37 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-03 04:50 PKT · 37 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
