@@ -1,115 +1,65 @@
 <div align="center">
 
-<table width="100%">
-<tr>
-<td width="64%" valign="middle">
-<p><sub> · asadullahqadir-1</sub></p>
-<h1>ASAD ULLAH QADIR</h1>
-<h2>Full-stack Developer and AI engineer</h2>
-<p>AI Engineer | Full-Stack Developer Building smart solutions with React, Node.js, Python &amp; ML</p>
-<p><strong>● Building and sharing work in public</strong></p>
-<p><sub>Based in Szabist Islamabad · Building at MLSA|GDG- Szabist Islamabad</sub></p>
-<p><a href="https://github.com/asadullahqadir-1">GitHub</a> &nbsp;·&nbsp; <a href="https:www.asadullahqadir.dev">Website</a> &nbsp;·&nbsp; <a href="https://x.com/AsadUllahQadir_">X</a></p>
-</td>
-<td width="36%" valign="middle" align="center">
-<img src="https://avatars.githubusercontent.com/u/186562366?u=ac977a2ee2f3b678a01cd5859a1e5af9967e35ee&amp;v=4" width="180" alt="ASAD ULLAH QADIR GitHub avatar" />
-</td>
-</tr>
-</table>
+<img src="./assets/pixel-studio.svg" alt="Pixel Studio — ASAD ULLAH QADIR's pixel developer room" width="100%" />
+
+# ASAD ULLAH QADIR
+
+**AI Engineer | Full-Stack Developer** 🤖 Building smart solutions with React, Node.js, Python & ML 🚀
+
+MLSA | GDG — Szabist Islamabad
+
+[Portfolio](https://asadullahqadir-1.github.io/portfolio_website/) &nbsp;·&nbsp; [GitHub](https://github.com/Asadullahqadir-1) &nbsp;·&nbsp; [X / Twitter](https://x.com/AsadUllahQadir_)
+
 </div>
 
-<h2>What teams can evaluate quickly</h2>
+---
 
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3>Role fit</h3><p>Frontend or full-stack engineer · TypeScript · HTML · Jupyter Notebook</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>97 repositories · 3 stars</p></td>
-<td width="33%" valign="top"><h3>Momentum</h3><p>461 contributions · 99 active days</p></td>
-</tr>
-</table>
+## 📚 Language bookshelf
 
-<p><sub>AI Engineer | Full-Stack Developer Building smart solutions with React, Node.js, Python &amp; ML</sub></p>
+<!--PS:LANGS:START-->
+| Book | Language | Share |
+| :-: | :-- | --: |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 57.4% |
+| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 17.9% |
+| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 13.3% |
+| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 5.9% |
+| <img src="https://img.shields.io/badge/-%20-3572A5?style=flat-square" height="14" alt="Python"/> | Python | 1.8% |
+| <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 1.3% |
+| <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.8% |
+| <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.5% |
 
-<h2>Proof at a glance</h2>
+<sub>Shelf = share of public code (bytes) across my public, non-fork repositories.</sub>
+<!--PS:LANGS:END-->
 
-<table width="100%">
-<tr>
-<td width="25%" align="center"><strong>97</strong><br /><sub>Repositories</sub></td>
-<td width="25%" align="center"><strong>3</strong><br /><sub>Stars</sub></td>
-<td width="25%" align="center"><strong>461</strong><br /><sub>Contributions</sub></td>
-<td width="25%" align="center"><strong>4</strong><br /><sub>Followers</sub></td>
-</tr>
-</table>
+## 🖥️ On the monitor — recent commits
 
-<p align="center">
-<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=asadullahqadir-1"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&v=recruiter-stats-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stats?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&v=recruiter-stats-1&mode=dark" width="100%" alt="ASAD ULLAH QADIR GitHub proof metrics" />
-</picture></a>
-</p>
+<!--PS:COMMITS:START-->
+- [`49f9639`](https://github.com/Asadullahqadir-1/SpeedXtracking/commit/49f9639598ebc650d538d25f601a2873dd2c7b91) **SpeedXtracking** — SEO click growth: CTR titles/metas, keyless /api/track fallback, stuck-package guide, Shein expansion, intern… <sub>(2026-12-01)</sub>
+- [`feb5e65`](https://github.com/Asadullahqadir-1/SpeedXtracking/commit/feb5e6542c0a6730e4d3078bc434d7c11ceb0610) **SpeedXtracking** — Static /track-package (client reads query), CDN-cache health check, update SEO validator <sub>(2026-11-30)</sub>
+- [`d689d19`](https://github.com/Asadullahqadir-1/SpeedXtracking/commit/d689d19c1a4ee16859c649b4d16ec473f93c8ded) **SpeedXtracking** — Cut Vercel invocations: drop redundant middleware, static /track-package, CDN-cache health check <sub>(2026-11-30)</sub>
+- [`42459c6`](https://github.com/Asadullahqadir-1/SpeedXtracking/commit/42459c6c20c20ddd74d05eeb3351f50903c98405) **SpeedXtracking** — Fix GSC indexing noise without cutting ranking or AdSense URLs. <sub>(2026-11-30)</sub>
+- [`38bfbfb`](https://github.com/Asadullahqadir-1/SpeedXtracking/commit/38bfbfbda1c2b24b6b6ebf210209b4da5c484f4b) **SpeedXtracking** — Extend shared SEO metadata helper (no output changes) <sub>(2026-11-29)</sub>
+<!--PS:COMMITS:END-->
 
-<h2>Selected work</h2>
+## 🗂️ Recently active repositories
 
-<table width="100%">
-<tr>
-<td width="58%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&repos=asadullahqadir-1%2FReverse-Engineering%2Casadullahqadir-1%2FAI-PDF-Chatbot%2Casadullahqadir-1%2FAi-Recruiter-Project-X-%2Casadullahqadir-1%2FAsadullahqadir-1&v=recruiter-projects-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/projects?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&repos=asadullahqadir-1%2FReverse-Engineering%2Casadullahqadir-1%2FAI-PDF-Chatbot%2Casadullahqadir-1%2FAi-Recruiter-Project-X-%2Casadullahqadir-1%2FAsadullahqadir-1&v=recruiter-projects-1&mode=dark" width="100%" alt="ASAD ULLAH QADIR selected projects" />
-</picture>
-</td>
-<td width="42%" valign="top">
-<h3><a href="https://github.com/Asadullahqadir-1/Reverse-Engineering">Reverse-Engineering</a></h3>
-<p>A selected public project.</p>
-<p><sub>TypeScript · ⭐ 1 · 🍴 0</sub></p>
-<p><a href="https://github.com/Asadullahqadir-1/Reverse-Engineering">Read the repository →</a></p>
-</td>
-</tr>
-</table>
+<!--PS:REPOS:START-->
+| Repository | Language | ★ | Last push |
+| :-- | :-- | --: | :-- |
+| [SpeedXtracking](https://github.com/Asadullahqadir-1/SpeedXtracking) | TypeScript | 0 | 2026-12-01 |
+| [Google-Map-Scraping](https://github.com/Asadullahqadir-1/Google-Map-Scraping) | Go | 0 | 2026-11-17 |
+| [Yasinheavenstarhotel](https://github.com/Asadullahqadir-1/Yasinheavenstarhotel)<br/><sub>Yasin Heaven Star Hotel website (Next.js + Express + Supabase)</sub> | — | 0 | 2026-10-29 |
+| [Reverse-Engineering](https://github.com/Asadullahqadir-1/Reverse-Engineering) | TypeScript | 1 | 2026-10-18 |
+| [blog-site](https://github.com/Asadullahqadir-1/blog-site) | TypeScript | 0 | 2026-07-01 |
+| [Gesture-Based-Pc-Control](https://github.com/Asadullahqadir-1/Gesture-Based-Pc-Control) | Jupyter Notebook | 0 | 2026-06-16 |
+<!--PS:REPOS:END-->
 
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/AI-PDF-Chatbot">AI-PDF-Chatbot</a></h3><p>A selected public project.</p><p><sub>TypeScript · ⭐ 1</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/Ai-Recruiter-Project-X-">Ai-Recruiter-Project-X-</a></h3><p>Ai-recruiter</p><p><sub>Python · ⭐ 1</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/Asadullahqadir-1/Asadullahqadir-1">Asadullahqadir-1</a></h3><p>A selected public project.</p><p><sub>Open source · ⭐ 0</sub></p></td>
-</tr>
-</table>
+<div align="center">
 
-<h2>Technical toolkit</h2>
+<!--PS:STAMP:START-->
+<sub>Updated 2026-12-03 04:18 PKT · 38 public repositories · 3 ★</sub>
+<!--PS:STAMP:END-->
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stack?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&v=recruiter-stack-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stack?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&v=recruiter-stack-1&mode=dark" width="100%" alt="ASAD ULLAH QADIR technology stack" />
-</picture>
-</p>
+<sub>The room above is a self-hosted animated SVG regenerated every 3 hours by a GitHub Action — the clock, window weather (Karachi), terminal commits and language books all come from live data.</sub>
 
-<table width="100%">
-<tr>
-<td width="20%" align="center"><strong>TypeScript</strong><br /><sub>57% of public code</sub></td>
-<td width="20%" align="center"><strong>HTML</strong><br /><sub>18% of public code</sub></td>
-<td width="20%" align="center"><strong>Jupyter Notebook</strong><br /><sub>13% of public code</sub></td>
-<td width="20%" align="center"><strong>JavaScript</strong><br /><sub>6% of public code</sub></td>
-<td width="20%" align="center"><strong>Python</strong><br /><sub>2% of public code</sub></td>
-</tr>
-</table>
-
-<h2>Consistency signal</h2>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&v=recruiter-heatmap-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/heatmap?username=asadullahqadir-1&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F186562366%3Fu%3Dac977a2ee2f3b678a01cd5859a1e5af9967e35ee%26v%3D4&v=recruiter-heatmap-1&mode=dark" width="100%" alt="ASAD ULLAH QADIR contribution activity" />
-</picture>
-</p>
-
-<hr />
-
-<table width="100%">
-<tr>
-<td width="62%" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
-<td width="38%" valign="middle" align="right"><a href="https://github.com/asadullahqadir-1">GitHub</a><br /><a href="https://asadullahqadir-1.github.io/portfolio_website/">Website</a><br /><a href="https://x.com/AsadUllahQadir_">X</a></td>
-</tr>
-</table>
-
-<p align="center"><sub>ASAD ULLAH QADIR · recruiter-ready profile generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=asadullahqadir-1">GitSkins</a></sub></p>
+</div>
