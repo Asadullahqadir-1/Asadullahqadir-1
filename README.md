@@ -9,7 +9,7 @@
 <p>AI Engineer | Full-Stack Developer Building smart solutions with React, Node.js, Python &amp; ML</p>
 <p><strong>● Building and sharing work in public</strong></p>
 <p><sub>Based in Szabist Islamabad · Building at MLSA|GDG- Szabist Islamabad</sub></p>
-<p><a href="https://github.com/asadullahqadir-1">GitHub</a> &nbsp;·&nbsp; <a href="https://asadullahqadir-1.github.io/portfolio_website/">Website</a> &nbsp;·&nbsp; <a href="https://x.com/AsadUllahQadir_">X</a></p>
+<p><a href="https://github.com/asadullahqadir-1">GitHub</a> &nbsp;·&nbsp; <a href="https:www.asadullahqadir.dev">Website</a> &nbsp;·&nbsp; <a href="https://x.com/AsadUllahQadir_">X</a></p>
 </td>
 <td width="36%" valign="middle" align="center">
 <img src="https://avatars.githubusercontent.com/u/186562366?u=ac977a2ee2f3b678a01cd5859a1e5af9967e35ee&amp;v=4" width="180" alt="ASAD ULLAH QADIR GitHub avatar" />
