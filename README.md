@@ -3,7 +3,7 @@
 <table width="100%">
 <tr>
 <td width="64%" valign="middle">
-<p><sub>RECRUITER SIGNAL BRIEF · asadullahqadir-1</sub></p>
+<p><sub> · asadullahqadir-1</sub></p>
 <h1>ASAD ULLAH QADIR</h1>
 <h2>Frontend or full-stack engineer</h2>
 <p>AI Engineer | Full-Stack Developer Building smart solutions with React, Node.js, Python &amp; ML</p>
