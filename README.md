@@ -36,7 +36,7 @@ MLSA | GDG — Szabist Islamabad
 ## 🖥️ On the monitor — projects
 
 <!--PS:COMMITS:START-->
-The monitor runs <code>$ ls ~/projects</code> and pages through all **37** public, non-fork repositories (7 terminal pages, hard-cut). Names are tagged with the detected stack (Next.js / React) or the primary language.
+The monitor runs <code>$ ls ~/projects</code> and pages through all **38** public, non-fork repositories (7 terminal pages, hard-cut). Names are tagged with the detected stack (Next.js / React) or the primary language.
 <!--PS:COMMITS:END-->
 
 ## 🗂️ Recently active repositories
@@ -44,18 +44,18 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **37** publi
 <!--PS:REPOS:START-->
 | Repository | Language | ★ | Last push |
 | :-- | :-- | --: | :-- |
+| [campus-hub](https://github.com/Asadullahqadir-1/campus-hub) | HTML | 0 | 2026-12-07 |
 | [Google-Map-Scraping](https://github.com/Asadullahqadir-1/Google-Map-Scraping) | Go | 0 | 2026-11-17 |
 | [Yasinheavenstarhotel](https://github.com/Asadullahqadir-1/Yasinheavenstarhotel)<br/><sub>Yasin Heaven Star Hotel website (Next.js + Express + Supabase)</sub> | — | 0 | 2026-10-29 |
 | [Reverse-Engineering](https://github.com/Asadullahqadir-1/Reverse-Engineering) | TypeScript | 1 | 2026-10-18 |
 | [blog-site](https://github.com/Asadullahqadir-1/blog-site) | TypeScript | 0 | 2026-07-01 |
 | [Gesture-Based-Pc-Control](https://github.com/Asadullahqadir-1/Gesture-Based-Pc-Control) | Jupyter Notebook | 0 | 2026-06-16 |
-| [Heritage-Bridge](https://github.com/Asadullahqadir-1/Heritage-Bridge) | HTML | 0 | 2026-06-02 |
 <!--PS:REPOS:END-->
 
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-07 11:00 PKT · 37 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-08 03:27 PKT · 38 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
