@@ -19,16 +19,15 @@ MLSA | GDG — Szabist Islamabad
 <!--PS:LANGS:START-->
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
-| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 41.1% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 25.5% |
-| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 13.8% |
-| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 8.5% |
-| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.3% |
-| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 2.7% |
-| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 0.9% |
-| <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.6% |
-| <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
-| <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.2% |
+| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 40.2% |
+| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 22.5% |
+| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 15.0% |
+| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.7% |
+| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 6.7% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 4.2% |
+| <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 2.2% |
+| <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 2.2% |
+| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 0.3% |
 
 <sub>Next.js and React are the majority of my public web-app TypeScript/JavaScript; the other books are my remaining public languages, scaled from live GitHub language bytes (private repos excluded).</sub>
 <!--PS:LANGS:END-->
@@ -55,7 +54,7 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **38** publi
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-14 23:28 PKT · 38 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-15 20:15 PKT · 38 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
