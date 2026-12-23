@@ -29,6 +29,8 @@ jobs:
         env:
           GH_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional read-only token that can list private repo names (names only).
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: python3 scripts/generate_pixel_studio.py
 
       - name: Commit if changed
