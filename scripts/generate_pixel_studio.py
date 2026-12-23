@@ -5,7 +5,9 @@ Pure Python 3 standard library. Uses only live public GitHub data:
   * GitHub public API  -> display name, public non-fork repos, languages, frameworks
   * Open-Meteo API     -> live Karachi weather (no API key)
   * zoneinfo           -> current Asia/Karachi time
-Private repositories (and the profile repo itself) are never included.
+Private repositories never feed the stats, languages, or repo table. When a
+PROFILE_TOKEN secret is set, the monitor also lists private repo NAMES only (no
+language, description, code, or link) so the terminal shows every project.
 
 Usage:
   python3 scripts/generate_pixel_studio.py
@@ -13,6 +15,8 @@ Usage:
 Env:
   GH_USER       GitHub login (default: Asadullahqadir-1)
   GITHUB_TOKEN  optional, raises the API rate limit (set automatically in Actions)
+  PROFILE_TOKEN optional, read-only token that can list your private repos
+                (fine-grained PAT, All repositories, Metadata: read-only)
 """
 import argparse, base64, datetime as dt, json, math, os, re, subprocess, sys, urllib.request, urllib.error
 from xml.sax.saxutils import escape
@@ -240,10 +244,47 @@ def rounded_langs(bytes_by):
         pcts[0] = round(pcts[0] + round(100.0 - sum(pcts), 1), 1)
     return [(n, v, p) for (n, v, _), p in zip(items, pcts)]
 
+def list_public_repos():
+    """Every public repo, across pages (the API returns at most 100 per page)."""
+    out, page = [], 1
+    while True:
+        batch = gh(f"users/{USER}/repos?per_page=100&sort=pushed&page={page}") or []
+        out.extend(batch)
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+def list_private_names():
+    """Names of the owner's private, non-fork repos, via PROFILE_TOKEN. Names only."""
+    tok = os.environ.get("PROFILE_TOKEN")
+    if not tok:
+        return []
+    names, page = [], 1
+    while True:
+        req = urllib.request.Request(
+            f"https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=100&page={page}",
+            headers={"User-Agent": "pixel-studio-readme", "Accept": "application/vnd.github+json",
+                     "Authorization": "Bearer " + tok})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                batch = json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            print("private repo list unavailable:", e, file=sys.stderr)
+            return names
+        for r in batch:
+            if r.get("private") and not r.get("fork") and r["name"].lower() not in SKIP_REPOS:
+                # Keep only what the monitor needs. Nothing else leaves this function.
+                names.append({"name": r["name"], "private": True, "pushed_at": r.get("pushed_at") or ""})
+        if len(batch) < 100:
+            return names
+        page += 1
+
+
 def load_github():
-    """Always hit the live public GitHub API (no local cache). Private repos are not returned."""
+    """Live GitHub API, no local cache. Stats use public repos only."""
     prof = gh(f"users/{USER}")
-    repos = gh(f"users/{USER}/repos?per_page=100&sort=pushed") or []
+    repos = list_public_repos()
     own = [r for r in repos
            if not r.get("fork") and not r.get("private")
            and r["name"].lower() not in SKIP_REPOS]
@@ -278,7 +319,11 @@ def load_github():
     bytes_by = compose_bookshelf(own, repo_langs, frameworks, cli_repos)
     langs = rounded_langs(bytes_by)
     stars = sum(r["stargazers_count"] for r in own)
-    return dict(profile=prof, repos=own, langs=langs, lang_mode=mode, frameworks=frameworks, stars=stars)
+    private = list_private_names()
+    # Monitor list: every project, most recently pushed first. Private entries carry a name only.
+    monitor = sorted(own + private, key=lambda r: r.get("pushed_at") or "", reverse=True)
+    return dict(profile=prof, repos=own, private=private, monitor=monitor, langs=langs,
+                lang_mode=mode, frameworks=frameworks, stars=stars)
 
 WMO = {0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog",
        51: "Drizzle", 53: "Drizzle", 55: "Drizzle", 56: "Freezing drizzle", 57: "Freezing drizzle",
@@ -551,6 +596,8 @@ def shelves(langs, stars):
     return "".join(s)
 
 def repo_tag(repo, frameworks):
+    if repo.get("private"):
+        return "private"
     fw = frameworks.get(repo["name"])
     if fw:
         return fw
@@ -581,12 +628,12 @@ def desk_and_monitor(repos, frameworks):
     s.append(R(412, 292, 16, 4, "#6a728f"))  # power led strip
     s.append(R(418, 294, 4, 2, "#4ade80"))
 
-    per_page = 6
+    per_page = 8
     items = list(repos)
     n_slides = max(1, (len(items) + per_page - 1) // per_page)
     hold = 4  # seconds per slide; instant discrete swap, no fade
     dur = n_slides * hold
-    ty, lh = 134, 17
+    ty, lh = 132, 14
     # clip terminal text so nothing paints over the bezel
     s.append('<clipPath id="term"><rect x="276" y="116" width="288" height="170"/></clipPath>')
     s.append('<g clip-path="url(#term)" font-family="DejaVu Sans Mono, Menlo, Consolas, Courier New, monospace" font-size="10" xml:space="preserve">')
@@ -607,7 +654,8 @@ def desk_and_monitor(repos, frameworks):
             parts.append(f'<text x="288" y="{y}" fill="#f2cc60">{escape(name)}</text>')
             if tag:
                 tx = 288 + (len(name) + 2) * 6.02
-                parts.append(f'<text x="{tx:.1f}" y="{y}" fill="#4ade80">{escape(tag)}</text>')
+                tag_fill = "#8a93ad" if repo.get("private") else "#4ade80"
+                parts.append(f'<text x="{tx:.1f}" y="{y}" fill="{tag_fill}">{escape(tag)}</text>')
         # blinking cursor on the first (static) slide only would vanish on later pages;
         # keep a quiet prompt line on every page, in the same coded style.
         cy = ty + (len(page) + 1) * lh
@@ -709,7 +757,7 @@ def build_svg(data, weather, now):
     parts.append(plaque + txt)
     parts.append(clock(now))
     parts.append(shelves(data["langs"], data["stars"]))
-    parts.append(desk_and_monitor(data["repos"], data.get("frameworks") or {}))
+    parts.append(desk_and_monitor(data.get("monitor") or data["repos"], data.get("frameworks") or {}))
     parts.append(cat())
     parts.append("</g>")
     parts.append(f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="17" fill="none" stroke="#0d1117" stroke-width="3"/>'
@@ -735,11 +783,14 @@ def update_readme(data, now, weather):
     legend.append(
         "\n<sub>Next.js and React are the majority of my public web-app TypeScript/JavaScript; the other books are my remaining public languages, scaled from live GitHub language bytes (private repos excluded).</sub>"
     )
-    n = len(data["repos"])
-    pages = max(1, (n + 5) // 6)
+    n_pub = len(data["repos"])
+    n_priv = len(data.get("private") or [])
+    n = n_pub + n_priv
+    pages = max(1, (n + 7) // 8)
     cl = [
-        f"The monitor runs <code>$ ls ~/projects</code> and pages through all **{n}** public, non-fork repositories "
-        f"({pages} terminal pages, hard-cut). Names are tagged with the detected stack (Next.js / React) or the primary language."
+        f"The monitor runs <code>$ ls ~/projects</code> and pages through all **{n}** of my projects "
+        f"({n_pub} public, {n_priv} private) across {pages} terminal pages. Public names are tagged with the detected "
+        f"stack (Next.js / React) or the primary language; private projects show their name only."
     ]
     # repos
     rows = ["| Repository | Language | ★ | Last push |", "| :-- | :-- | --: | :-- |"]
