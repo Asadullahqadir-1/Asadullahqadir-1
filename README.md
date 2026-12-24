@@ -44,18 +44,18 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **53** of my
 <!--PS:REPOS:START-->
 | Repository | Language | ★ | Last push |
 | :-- | :-- | --: | :-- |
+| [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 0 | 2026-12-24 |
+| [hybrid-search](https://github.com/Asadullahqadir-1/hybrid-search)<br/><sub>Searches your notes by exact words and by meaning, then combines both rankings.</sub> | Python | 0 | 2026-12-24 |
+| [flashcard-maker](https://github.com/Asadullahqadir-1/flashcard-maker)<br/><sub>Makes flashcards from your notes and schedules reviews so you remember them.</sub> | Python | 0 | 2026-12-24 |
+| [subtitle-translator](https://github.com/Asadullahqadir-1/subtitle-translator)<br/><sub>Translates SRT subtitle files and keeps every timing exactly the same.</sub> | Python | 0 | 2026-12-24 |
+| [pii-shield](https://github.com/Asadullahqadir-1/pii-shield)<br/><sub>Hides personal details before text reaches an AI model, then puts them back in the answer.</sub> | JavaScript | 0 | 2026-12-24 |
 | [writer-critic](https://github.com/Asadullahqadir-1/writer-critic)<br/><sub>Two AI roles work together: one writes, the other marks it, until the draft is good enough.</sub> | Python | 0 | 2026-12-23 |
-| [subtitle-translator](https://github.com/Asadullahqadir-1/subtitle-translator)<br/><sub>Translates SRT subtitle files and keeps every timing exactly the same.</sub> | Python | 0 | 2026-12-23 |
-| [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 0 | 2026-12-23 |
-| [receipt-reader](https://github.com/Asadullahqadir-1/receipt-reader)<br/><sub>Turns a photo of a receipt into a spreadsheet row, and checks that the sums add up.</sub> | Python | 0 | 2026-12-23 |
-| [prompt-eval](https://github.com/Asadullahqadir-1/prompt-eval)<br/><sub>Unit tests for prompts: run the same cases against two versions and see which one is better.</sub> | Python | 0 | 2026-12-23 |
-| [pii-shield](https://github.com/Asadullahqadir-1/pii-shield)<br/><sub>Hides personal details before text reaches an AI model, then puts them back in the answer.</sub> | Python | 0 | 2026-12-23 |
 <!--PS:REPOS:END-->
 
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-24 14:48 PKT · 53 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-24 23:16 PKT · 53 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
