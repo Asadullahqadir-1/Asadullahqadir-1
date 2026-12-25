@@ -44,18 +44,18 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **53** of my
 <!--PS:REPOS:START-->
 | Repository | Language | ★ | Last push |
 | :-- | :-- | --: | :-- |
+| [cv-job-matcher](https://github.com/Asadullahqadir-1/cv-job-matcher)<br/><sub>Compares your CV with a job advert and shows what matches, with proof from your own text.</sub> | Python | 0 | 2026-12-25 |
+| [csv-analyst](https://github.com/Asadullahqadir-1/csv-analyst)<br/><sub>Ask a spreadsheet questions in plain English. The AI plans the steps and code does the maths.</sub> | Python | 0 | 2026-12-25 |
+| [New-Wears](https://github.com/Asadullahqadir-1/New-Wears)<br/><sub>A fashion Brand website</sub> | HTML | 0 | 2026-12-25 |
+| [Reverse-Engineering](https://github.com/Asadullahqadir-1/Reverse-Engineering) | TypeScript | 1 | 2026-12-25 |
+| [AI-Agent](https://github.com/Asadullahqadir-1/AI-Agent) | Python | 0 | 2026-12-25 |
 | [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 0 | 2026-12-24 |
-| [hybrid-search](https://github.com/Asadullahqadir-1/hybrid-search)<br/><sub>Searches your notes by exact words and by meaning, then combines both rankings.</sub> | Python | 0 | 2026-12-24 |
-| [flashcard-maker](https://github.com/Asadullahqadir-1/flashcard-maker)<br/><sub>Makes flashcards from your notes and schedules reviews so you remember them.</sub> | Python | 0 | 2026-12-24 |
-| [subtitle-translator](https://github.com/Asadullahqadir-1/subtitle-translator)<br/><sub>Translates SRT subtitle files and keeps every timing exactly the same.</sub> | Python | 0 | 2026-12-24 |
-| [pii-shield](https://github.com/Asadullahqadir-1/pii-shield)<br/><sub>Hides personal details before text reaches an AI model, then puts them back in the answer.</sub> | JavaScript | 0 | 2026-12-24 |
-| [writer-critic](https://github.com/Asadullahqadir-1/writer-critic)<br/><sub>Two AI roles work together: one writes, the other marks it, until the draft is good enough.</sub> | Python | 0 | 2026-12-23 |
 <!--PS:REPOS:END-->
 
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-25 14:52 PKT · 53 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-25 23:17 PKT · 53 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
