@@ -44,18 +44,18 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **53** of my
 <!--PS:REPOS:START-->
 | Repository | Language | ★ | Last push |
 | :-- | :-- | --: | :-- |
-| [cv-job-matcher](https://github.com/Asadullahqadir-1/cv-job-matcher)<br/><sub>Compares your CV with a job advert and shows what matches, with proof from your own text.</sub> | Python | 0 | 2026-12-25 |
-| [csv-analyst](https://github.com/Asadullahqadir-1/csv-analyst)<br/><sub>Ask a spreadsheet questions in plain English. The AI plans the steps and code does the maths.</sub> | Python | 0 | 2026-12-25 |
-| [New-Wears](https://github.com/Asadullahqadir-1/New-Wears)<br/><sub>A fashion Brand website</sub> | HTML | 0 | 2026-12-25 |
-| [Reverse-Engineering](https://github.com/Asadullahqadir-1/Reverse-Engineering) | TypeScript | 1 | 2026-12-25 |
-| [AI-Agent](https://github.com/Asadullahqadir-1/AI-Agent) | Python | 0 | 2026-12-25 |
-| [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 0 | 2026-12-24 |
+| [hybrid-search](https://github.com/Asadullahqadir-1/hybrid-search)<br/><sub>Searches your notes by exact words and by meaning, then combines both rankings.</sub> | Python | 0 | 2026-12-25 |
+| [subtitle-translator](https://github.com/Asadullahqadir-1/subtitle-translator)<br/><sub>Translates SRT subtitle files and keeps every timing exactly the same.</sub> | Python | 0 | 2026-12-25 |
+| [ai-code-reviewer](https://github.com/Asadullahqadir-1/ai-code-reviewer)<br/><sub>Reviews your git changes with a local model and comments only on lines you actually changed.</sub> | Python | 0 | 2026-12-25 |
+| [git-changelog-ai](https://github.com/Asadullahqadir-1/git-changelog-ai)<br/><sub>Turns git history into release notes people can read, without losing a single commit.</sub> | Python | 0 | 2026-12-25 |
+| [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 0 | 2026-12-25 |
+| [news-digest](https://github.com/Asadullahqadir-1/news-digest)<br/><sub>Reads your favourite RSS feeds, groups stories about the same event and sums them up.</sub> | Python | 0 | 2026-12-25 |
 <!--PS:REPOS:END-->
 
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-25 23:17 PKT · 53 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-26 05:52 PKT · 53 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
