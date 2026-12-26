@@ -22,10 +22,10 @@ MLSA | GDG — Szabist Islamabad
 | <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 41.1% |
 | <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 25.4% |
 | <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 13.8% |
-| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 8.5% |
+| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 8.4% |
 | <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.3% |
 | <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 2.7% |
-| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.0% |
+| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.1% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.6% |
 | <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
 | <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.2% |
@@ -36,7 +36,7 @@ MLSA | GDG — Szabist Islamabad
 ## 🖥️ On the monitor — projects
 
 <!--PS:COMMITS:START-->
-The monitor runs <code>$ ls ~/projects</code> and pages through all **53** of my projects (53 public, 0 private) across 7 terminal pages. Public names are tagged with the detected stack (Next.js / React) or the primary language; private projects show their name only.
+The monitor runs <code>$ ls ~/projects</code> and pages through all **54** of my projects (54 public, 0 private) across 7 terminal pages. Public names are tagged with the detected stack (Next.js / React) or the primary language; private projects show their name only.
 <!--PS:COMMITS:END-->
 
 ## 🗂️ Recently active repositories
@@ -44,18 +44,18 @@ The monitor runs <code>$ ls ~/projects</code> and pages through all **53** of my
 <!--PS:REPOS:START-->
 | Repository | Language | ★ | Last push |
 | :-- | :-- | --: | :-- |
-| [hybrid-search](https://github.com/Asadullahqadir-1/hybrid-search)<br/><sub>Searches your notes by exact words and by meaning, then combines both rankings.</sub> | Python | 0 | 2026-12-25 |
-| [subtitle-translator](https://github.com/Asadullahqadir-1/subtitle-translator)<br/><sub>Translates SRT subtitle files and keeps every timing exactly the same.</sub> | Python | 0 | 2026-12-25 |
-| [ai-code-reviewer](https://github.com/Asadullahqadir-1/ai-code-reviewer)<br/><sub>Reviews your git changes with a local model and comments only on lines you actually changed.</sub> | Python | 0 | 2026-12-25 |
-| [git-changelog-ai](https://github.com/Asadullahqadir-1/git-changelog-ai)<br/><sub>Turns git history into release notes people can read, without losing a single commit.</sub> | Python | 0 | 2026-12-25 |
-| [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 0 | 2026-12-25 |
-| [news-digest](https://github.com/Asadullahqadir-1/news-digest)<br/><sub>Reads your favourite RSS feeds, groups stories about the same event and sums them up.</sub> | Python | 0 | 2026-12-25 |
+| [Atm](https://github.com/Asadullahqadir-1/Atm) | Python | 0 | 2026-12-26 |
+| [New-Wears](https://github.com/Asadullahqadir-1/New-Wears)<br/><sub>A fashion Brand website</sub> | HTML | 0 | 2026-12-26 |
+| [receipt-reader](https://github.com/Asadullahqadir-1/receipt-reader)<br/><sub>Turns a photo of a receipt into a spreadsheet row, and checks that the sums add up.</sub> | Python | 0 | 2026-12-26 |
+| [notes-mcp-server](https://github.com/Asadullahqadir-1/notes-mcp-server)<br/><sub>Lets AI apps search, read and add to your own notes. Runs on your computer, with no API key.</sub> | Python | 0 | 2026-12-26 |
+| [writer-critic](https://github.com/Asadullahqadir-1/writer-critic)<br/><sub>Two AI roles work together: one writes, the other marks it, until the draft is good enough.</sub> | Python | 0 | 2026-12-26 |
+| [flashcard-maker](https://github.com/Asadullahqadir-1/flashcard-maker)<br/><sub>Makes flashcards from your notes and schedules reviews so you remember them.</sub> | Python | 0 | 2026-12-26 |
 <!--PS:REPOS:END-->
 
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-26 14:23 PKT · 53 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-26 22:16 PKT · 54 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room above is a self-hosted SVG regenerated every 3 hours by a GitHub Action — the clock, Karachi weather, project listing, and stack books all come from live public GitHub data.</sub>
