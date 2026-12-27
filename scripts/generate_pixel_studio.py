@@ -18,7 +18,7 @@ Env:
   PROFILE_TOKEN optional, read-only token that can list your private repos
                 (fine-grained PAT, All repositories, Metadata: read-only)
 """
-import argparse, base64, datetime as dt, json, math, os, re, subprocess, sys, urllib.request, urllib.error
+import argparse, base64, datetime as dt, json, math, os, re, subprocess, sys, textwrap, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -781,7 +781,7 @@ def update_readme(data, now, weather):
         col = LANG_COLORS.get(name, "#8b949e")
         legend.append(f"| <img src=\"https://img.shields.io/badge/-%20-{col[1:]}?style=flat-square\" height=\"14\" alt=\"{name}\"/> | {name} | {pct:.1f}% |")
     legend.append(
-        "\n<sub>Next.js and React are the majority of my public web-app TypeScript/JavaScript; the other books are my remaining public languages, scaled from live GitHub language bytes (private repos excluded).</sub>"
+        "\n<sub>Measured by the size of the code, so large web apps count more than small Python tools. Private repositories are not included.</sub>"
     )
     n_pub = len(data["repos"])
     n_priv = len(data.get("private") or [])
@@ -793,10 +793,12 @@ def update_readme(data, now, weather):
         f"stack (Next.js / React) or the primary language; private projects show their name only."
     ]
     # repos
-    rows = ["| Repository | Language | ★ | Last push |", "| :-- | :-- | --: | :-- |"]
-    for r in data["repos"][:6]:
-        desc = f"<br/><sub>{escape(r['description'])}</sub>" if r.get("description") else ""
-        rows.append(f"| [{r['name']}]({r['html_url']}){desc} | {r.get('language') or '—'} | {r['stargazers_count']} | {fmt_date(r['pushed_at'])} |")
+    rows = ["| Repository | Language | Last push |", "| :-- | :-- | :-- |"]
+    recent = [r for r in data["repos"] if r["name"].lower() != USER.lower()][:5]
+    for r in recent:
+        desc = textwrap.shorten((r.get("description") or "").replace("|", "/"), 95, placeholder="…")
+        desc = f"<br/><sub>{escape(desc)}</sub>" if desc else ""
+        rows.append(f"| [{r['name']}]({r['html_url']}){desc} | {r.get('language') or '—'} | {dt.date.fromisoformat(r['pushed_at'][:10]):%d&nbsp;%b} |")
     stamp = f"<sub>Updated {now.strftime('%Y-%m-%d %H:%M')} PKT · {len(data['repos'])} public repositories · {data['stars']} ★</sub>"
     def sub(marker, body):
         nonlocal txt
