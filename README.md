@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="./assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="./assets/mountain-road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
+
+<sub>The road through my year. Every mountain is one week: the more I contributed, the higher it is.<br/>The sky follows the real time and weather in Islamabad.</sub>
 
 # Asad Ullah Qadir
 
@@ -104,6 +106,8 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <sub>Updated 2026-12-27 16:33 PKT · 55 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
-<sub>The room updates every 3 hours with the time and weather in Karachi and my public projects.</sub>
+<img src="./assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+
+<sub>My room. Both pictures update every few hours with the time and weather in Islamabad and my latest work.</sub>
 
 </div>

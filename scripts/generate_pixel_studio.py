@@ -3,7 +3,7 @@
 
 Pure Python 3 standard library. Uses only live public GitHub data:
   * GitHub public API  -> display name, public non-fork repos, languages, frameworks
-  * Open-Meteo API     -> live Karachi weather (no API key)
+  * Open-Meteo API     -> live Islamabad weather (no API key)
   * zoneinfo           -> current Asia/Karachi time
 Private repositories never feed the stats, languages, or repo table. When a
 PROFILE_TOKEN secret is set, the monitor also lists private repo NAMES only (no
@@ -23,7 +23,7 @@ from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER = os.environ.get("GH_USER", "Asadullahqadir-1")
-LAT, LON = 24.8607, 67.0011  # Karachi
+LAT, LON = 33.6844, 73.0479  # Islamabad
 W, H = 840, 480
 
 LANG_COLORS = {
@@ -736,9 +736,9 @@ def build_svg(data, weather, now):
     parts.append(window(weather, day, now.hour))
     # weather caption
     if weather["ok"]:
-        cap = f"Karachi · {weather['temp']:.0f}°C · {WMO.get(weather['code'], 'Clear')}"
+        cap = f"Islamabad · {weather['temp']:.0f}°C · {WMO.get(weather['code'], 'Clear')}"
     else:
-        cap = "Karachi · weather offline"
+        cap = "Islamabad · weather offline"
     parts.append(f'<text x="125" y="242" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#8a93ad" text-anchor="middle">{escape(cap)}</text>')
     parts.append(f'<text x="125" y="254" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="9" fill="#5d6685" text-anchor="middle">{now.strftime("%H:%M")} PKT</text>')
     parts.append(plant())

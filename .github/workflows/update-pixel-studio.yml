@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "scripts/generate_pixel_studio.py"
+      - "scripts/generate_mountain_road.py"
 
 permissions:
   contents: write
@@ -33,13 +34,19 @@ jobs:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: python3 scripts/generate_pixel_studio.py
 
+      - name: Generate the mountain road
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_mountain_road.py
+
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain assets/pixel-studio.svg README.md)" ]; then
+          if [ -n "$(git status --porcelain assets/pixel-studio.svg assets/mountain-road.svg README.md)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/pixel-studio.svg README.md
-            git commit -m "chore: refresh Pixel Studio"
+            git add assets/pixel-studio.svg assets/mountain-road.svg README.md
+            git commit -m "chore: refresh the profile pictures"
             git push
           else
             echo "No changes."
