@@ -84,7 +84,7 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
-| [find-the-human](https://github.com/Asadullahqadir-1/find-the-human)<br/><sub>You are the only human in a chat room with four AIs. Do not get caught.</sub> | Python | 27&nbsp;Dec |
+| [find-the-human](https://github.com/Asadullahqadir-1/find-the-human)<br/><sub>You are the only human in a chat room with four AIs. Do not get caught.</sub> | JavaScript | 27&nbsp;Dec |
 | [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 27&nbsp;Dec |
 | [dreaming-ai](https://github.com/Asadullahqadir-1/dreaming-ai)<br/><sub>An AI that sleeps, dreams and takes an exam, to see if sleep makes it smarter</sub> | Python | 27&nbsp;Dec |
 | [web-research-agent](https://github.com/Asadullahqadir-1/web-research-agent)<br/><sub>An AI agent that searches the web, reads pages and answers with sources</sub> | Python | 27&nbsp;Dec |
@@ -98,12 +98,12 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:LANGS:START-->
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
-| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 35.2% |
+| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 35.1% |
 | <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 27.3% |
 | <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 19.8% |
 | <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.9% |
 | <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 5.1% |
-| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 2.9% |
+| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 3.0% |
 | <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.4% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.7% |
 | <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
@@ -117,10 +117,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-27 18:41 PKT · 52 public repositories · 4 ★</sub>
+<sub>Updated 2026-12-28 00:47 PKT · 52 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/a8d25f75df7594ef9186eb1b3e245280a5da09d0/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/5dcca44859899cbd72c9b864415ea8f6c3bfcb09/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
