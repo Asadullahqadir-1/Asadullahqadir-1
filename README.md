@@ -22,6 +22,20 @@ Final-semester B.Sc. Artificial Intelligence student at SZABIST Islamabad, gradu
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://find-the-human-omega.vercel.app"><img src="./assets/projects/find-the-human.png" alt="Find the Human" width="100%" /></a>
+<h3><a href="https://find-the-human-omega.vercel.app">Find the Human</a></h3>
+<p>You are in a chat room with four AIs and must not get caught. A small AI in your browser measures how surprising each word is, and shows which words gave you away.</p>
+<p><a href="https://find-the-human-omega.vercel.app">Play</a> · <a href="https://github.com/Asadullahqadir-1/find-the-human">Code</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://evolving-code.vercel.app"><img src="./assets/projects/evolving-code.png" alt="Nobody Wrote This Code" width="100%" /></a>
+<h3><a href="https://evolving-code.vercel.app">Nobody Wrote This Code</a></h3>
+<p>Hares and foxes that live from small programs no person wrote. The code started random and evolves. Click one to watch its code run.</p>
+<p><a href="https://evolving-code.vercel.app">Watch live</a> · <a href="https://github.com/Asadullahqadir-1/evolving-code">Code</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://github.com/Asadullahqadir-1/web-research-agent"><img src="./assets/projects/web-research-agent.png" alt="Web Research Agent" width="100%" /></a>
 <h3><a href="https://github.com/Asadullahqadir-1/web-research-agent">Web Research Agent</a></h3>
 <p>Searches the web, reads pages and answers with its sources, on a free local model. I traced every step with Sentry and cut failed tool calls from 48% to 14%.</p>
