@@ -108,6 +108,6 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 
 <img src="./assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
-<sub>My room. Both pictures update every few hours with the time and weather in Islamabad and my latest work.</sub>
+<sub>My room. Both pictures update after new commits, and every few hours with the time and weather in Islamabad.</sub>
 
 </div>

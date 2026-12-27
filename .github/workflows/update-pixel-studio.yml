@@ -2,12 +2,10 @@ name: Update Pixel Studio
 
 on:
   schedule:
-    - cron: "0 */3 * * *"   # every 3 hours
+    - cron: "4,19,34,49 * * * *"   # look for new contributions every 15 minutes
   workflow_dispatch:
   push:
-    paths:
-      - "scripts/generate_pixel_studio.py"
-      - "scripts/generate_mountain_road.py"
+    branches: [main]
 
 permissions:
   contents: write
@@ -26,7 +24,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Is there anything new?
+        id: check
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_mountain_road.py --check | tee -a "$GITHUB_OUTPUT"
+
       - name: Generate Pixel Studio
+        if: steps.check.outputs.update == 'true' || github.event_name != 'schedule'
         env:
           GH_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -35,6 +41,7 @@ jobs:
         run: python3 scripts/generate_pixel_studio.py
 
       - name: Generate the mountain road
+        if: steps.check.outputs.update == 'true' || github.event_name != 'schedule'
         env:
           GH_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

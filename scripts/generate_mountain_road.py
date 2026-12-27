@@ -9,7 +9,7 @@ Python standard library only, free data only (GitHub API and Open-Meteo, no paid
 Preview without the network:
   python3 scripts/generate_mountain_road.py --weeks weeks.json --now 21:00 --weather 71 --out /tmp/road.svg
 """
-import argparse, datetime as dt, json, math, os, random, re, sys, urllib.request
+import argparse, datetime as dt, hashlib, json, math, os, random, re, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_pixel_studio import (LAT, LON, ROOT, USER, WMO, R, bitmap, cloud, http_json,
@@ -294,6 +294,27 @@ def strip(weeks, total):
     return "".join(s)
 
 
+def key(weeks, total):
+    return hashlib.sha256(json.dumps([weeks, total]).encode()).hexdigest()[:12]
+
+
+def needs_update(path, weeks, total, now, hours=3):
+    """True after new contributions, or when the sky in the picture is a few hours old."""
+    try:
+        old, when = re.search(r"<!-- data (\w+) drawn (\S+) -->", open(path, encoding="utf-8").read()).groups()
+        return old != key(weeks, total) or now - dt.datetime.fromisoformat(when) > dt.timedelta(hours=hours, minutes=-10)
+    except (OSError, AttributeError, ValueError):
+        return True
+
+
+def refresh_links(now):
+    """Give the pictures a new address in the README, so browsers do not show an old copy."""
+    path = os.path.join(ROOT, "README.md")
+    txt = open(path, encoding="utf-8").read()
+    new = re.sub(r'(\./assets/(?:mountain-road|pixel-studio)\.svg)(?:\?v=\d+)?', rf"\g<1>?v={now:%Y%m%d%H%M}", txt)
+    open(path, "w", encoding="utf-8").write(new)
+
+
 def build(weeks, total, sun, now):
     hour = now.hour + now.minute / 60
     code = sun["code"]
@@ -331,7 +352,7 @@ def build(weeks, total, sun, now):
     txt = lambda x, t: f'<text x="{x}" y="28" {FONT} font-size="12" fill="#f0f3f8">{t}</text>'
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" shape-rendering="crispEdges" role="img" aria-label="{label}">',
-        f"<title>{label}</title><style>{css}</style>",
+        f"<title>{label}</title><!-- data {key(weeks, total)} drawn {now.isoformat(timespec='minutes')} --><style>{css}</style>",
         f'<clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath><g clip-path="url(#card)">',
         sky(pal, mode, code, hour, sun),
         f'<g class="road">{land}<use href="#world" x="{-length}"/><use href="#world" x="{length}"/></g>',
@@ -348,6 +369,7 @@ def main():
     ap.add_argument("--weeks", help="JSON file with [[first day, count], ...] (preview only)")
     ap.add_argument("--now", help="HH:MM (preview only)")
     ap.add_argument("--weather", type=int, help="WMO weather code (preview only)")
+    ap.add_argument("--check", action="store_true", help="only say if a new picture is needed")
     a = ap.parse_args()
     if a.weeks:
         weeks = json.load(open(a.weeks))
@@ -358,6 +380,9 @@ def main():
         except Exception as e:      # keep the last good picture instead of drawing wrong numbers
             print("contributions unavailable, picture not changed:", e, file=sys.stderr)
             return
+    if a.check:
+        print("update=" + str(needs_update(a.out, weeks, total, karachi_now())).lower())
+        return
     sun, now = load_sky(), karachi_now()
     if a.now:
         now = now.replace(hour=int(a.now[:2]), minute=int(a.now[3:]))
@@ -365,6 +390,8 @@ def main():
         sun.update(code=a.weather, temp=sun["temp"] if sun["temp"] is not None else 12)
     svg = build(weeks, total, sun, now)
     open(a.out, "w", encoding="utf-8").write(svg)
+    if not a.weeks:
+        refresh_links(now)
     print(f"wrote {a.out} ({len(svg)} bytes), {len(weeks)} weeks, {total} contributions")
 
 
