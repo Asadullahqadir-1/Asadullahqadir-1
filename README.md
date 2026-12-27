@@ -11,6 +11,8 @@ Final-semester B.Sc. Artificial Intelligence student at SZABIST Islamabad, gradu
 
 [Portfolio](https://www.asadullahqadir.dev) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/asadullahqadir/) &nbsp;·&nbsp; [DEV](https://dev.to/asadullahqadir1) &nbsp;·&nbsp; [X](https://x.com/AsadUllahQadir_)
 
+[asadullahqadir728@gmail.com](mailto:asadullahqadir728@gmail.com) &nbsp;·&nbsp; [asadullahqadir45@gmail.com](mailto:asadullahqadir45@gmail.com)
+
 </div>
 
 ## Featured projects
