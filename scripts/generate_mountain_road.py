@@ -22,8 +22,8 @@ GROUND = 296       # foot of the mountains
 SPEED = 36         # pixels per second
 FONT = 'font-family="DejaVu Sans Mono, Menlo, Consolas, monospace"'
 
-PROJECTS = [("WEB RESEARCH", "AGENT"), ("PII", "SHIELD"), ("AI PDF", "CHATBOT"),
-            ("ASK YOUR", "DATABASE"), ("HYBRID", "SEARCH"), ("NOTES MCP", "SERVER")]
+PROJECTS = [("FIND THE", "HUMAN"), ("WEB RESEARCH", "AGENT"), ("PII", "SHIELD"),
+            ("AI PDF", "CHATBOT"), ("ASK YOUR", "DATABASE"), ("EVOLVING", "CODE")]
 
 # sky bands from top to bottom, far ridge, lit rock, dark rock, snow, snow shade, grass, dark grass, road
 PALETTES = {
