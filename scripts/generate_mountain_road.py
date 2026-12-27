@@ -307,14 +307,6 @@ def needs_update(path, weeks, total, now, hours=3):
         return True
 
 
-def refresh_links(now):
-    """Give the pictures a new address in the README, so browsers do not show an old copy."""
-    path = os.path.join(ROOT, "README.md")
-    txt = open(path, encoding="utf-8").read()
-    new = re.sub(r'(\./assets/(?:mountain-road|pixel-studio)\.svg)(?:\?v=\d+)?', rf"\g<1>?v={now:%Y%m%d%H%M}", txt)
-    open(path, "w", encoding="utf-8").write(new)
-
-
 def build(weeks, total, sun, now):
     hour = now.hour + now.minute / 60
     code = sun["code"]
@@ -390,8 +382,6 @@ def main():
         sun.update(code=a.weather, temp=sun["temp"] if sun["temp"] is not None else 12)
     svg = build(weeks, total, sun, now)
     open(a.out, "w", encoding="utf-8").write(svg)
-    if not a.weeks:
-        refresh_links(now)
     print(f"wrote {a.out} ({len(svg)} bytes), {len(weeks)} weeks, {total} contributions")
 
 

@@ -49,12 +49,19 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain assets/pixel-studio.svg assets/mountain-road.svg README.md)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/pixel-studio.svg assets/mountain-road.svg README.md
-            git commit -m "chore: refresh the profile pictures"
-            git push
-          else
+          if [ -z "$(git status --porcelain assets README.md)" ]; then
             echo "No changes."
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain assets)" ]; then
+            git add assets/pixel-studio.svg assets/mountain-road.svg
+            git commit -m "chore: refresh the profile pictures"
+            # Link to this exact version, so browsers never show an old saved copy.
+            base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/assets"
+            sed -i -E "s#src=\"[^\"]*/(mountain-road|pixel-studio)\.svg[^\"]*\"#src=\"${base}/\1.svg\"#" README.md
+          fi
+          git add README.md
+          git diff --cached --quiet || git commit -m "chore: show the new pictures"
+          git push
