@@ -49,8 +49,8 @@ def load_weeks():
     return weeks, cal["totalContributions"]
 
 
-def read_page(html):
-    """The same numbers from the public contribution graph, which needs no token."""
+def read_days(html):
+    """{day: contributions} from the public contribution graph, which needs no token."""
     days = {}
     for tag in re.findall(r"<td[^>]*data-date=[^>]*>", html):
         days[re.search(r'\bid="([^"]+)"', tag)[1]] = re.search(r'data-date="([^"]+)"', tag)[1]
@@ -61,6 +61,10 @@ def read_page(html):
             counts[days[name]] = int(number[1].replace(",", "")) if number else 0
     if len(counts) < 300 or len(counts) != len(days):
         raise ValueError(f"only {len(counts)} of {len(days)} days could be read")
+    return counts
+
+
+def by_week(counts):
     weeks = []
     for day in sorted(counts):
         if not weeks or dt.date.fromisoformat(day).weekday() == 6:      # a week starts on Sunday
@@ -69,10 +73,24 @@ def read_page(html):
     return weeks, sum(counts.values())
 
 
+def add_today(counts, year, today):
+    """GitHub ends the graph at today in UTC. In Pakistan the new day starts 5 hours earlier, so take it from the year page."""
+    last = max(counts)
+    return {**counts, **{day: n for day, n in year.items() if last < day <= today}}
+
+
 def load_page():
-    req = urllib.request.Request(f"https://github.com/users/{USER}/contributions", headers={"User-Agent": "mountain-road"})
-    with urllib.request.urlopen(req, timeout=8) as r:
-        return read_page(r.read().decode("utf-8"))
+    def page(query=""):
+        req = urllib.request.Request(f"https://github.com/users/{USER}/contributions{query}", headers={"User-Agent": "mountain-road"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return read_days(r.read().decode("utf-8"))
+    counts, today = page(), karachi_now().date().isoformat()
+    if today not in counts:
+        try:
+            counts = add_today(counts, page(f"?from={today[:4]}-01-01&to={today}"), today)
+        except Exception as e:      # the rest of the year is still right
+            print("today unavailable:", e, file=sys.stderr)
+    return by_week(counts)
 
 
 def load_sky():
