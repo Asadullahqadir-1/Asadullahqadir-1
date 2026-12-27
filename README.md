@@ -70,7 +70,7 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 | [Project-2](https://github.com/Asadullahqadir-1/Project-2)<br/><sub>A small neural network that names 17 jute pests from a photo. Started as a university project…</sub> | Jupyter Notebook | 26&nbsp;Dec |
 | [AI-PDF-Chatbot](https://github.com/Asadullahqadir-1/AI-PDF-Chatbot)<br/><sub>Ask questions about your PDFs, in English or Urdu. Every answer shows the pages it came from.</sub> | TypeScript | 26&nbsp;Dec |
 | [TechRise](https://github.com/Asadullahqadir-1/TechRise)<br/><sub>Website of TechRise, an initiative that brings technology education to cities where it is hard…</sub> | HTML | 26&nbsp;Dec |
-| [Edge-Detection](https://github.com/Asadullahqadir-1/Edge-Detection)<br/><sub>A simple project showcasing edge detection using Sobel, Laplacian, and Canny methods in Python…</sub> | Jupyter Notebook | 26&nbsp;Dec |
+| [Edge-Detection](https://github.com/Asadullahqadir-1/Edge-Detection)<br/><sub>🧭 A simple project showcasing edge detection using Sobel, Laplacian, and Canny methods in…</sub> | Jupyter Notebook | 26&nbsp;Dec |
 <!--PS:REPOS:END-->
 
 <details>
@@ -80,11 +80,11 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:LANGS:START-->
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
-| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 43.2% |
-| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 11.9% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 25.2% |
-| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 8.4% |
-| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.2% |
+| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 39.0% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 25.1% |
+| <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 16.0% |
+| <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 8.5% |
+| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.3% |
 | <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 2.7% |
 | <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.2% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.6% |
@@ -99,7 +99,7 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-27 16:30 PKT · 56 public repositories · 3 ★</sub>
+<sub>Updated 2026-12-27 16:33 PKT · 55 public repositories · 3 ★</sub>
 <!--PS:STAMP:END-->
 
 <sub>The room updates every 3 hours with the time and weather in Karachi and my public projects.</sub>
