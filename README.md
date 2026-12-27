@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/2a4dd3f3ef14bc235c03003a1e6cdcd0b081f141/assets/mountain-road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
+<img src="https://asad-road.vercel.app/road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
 
 <sub>The road through my year. Every mountain is one week: the more I contributed, the higher it is.<br/>The sky follows the real time and weather in Islamabad.</sub>
 
@@ -108,6 +108,6 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 
 <img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/2a4dd3f3ef14bc235c03003a1e6cdcd0b081f141/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
-<sub>My room. Both pictures update after new commits, and every few hours with the time and weather in Islamabad.</sub>
+<sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
 </div>

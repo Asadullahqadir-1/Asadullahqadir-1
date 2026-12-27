@@ -2,7 +2,7 @@ name: Update Pixel Studio
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"   # look for new contributions every 15 minutes
+    - cron: "19 */3 * * *"   # for the room and the saved copy of the road; api/road.py draws the live one
   workflow_dispatch:
   push:
     branches: [main]
