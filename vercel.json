@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/road.py": { "includeFiles": "scripts/**", "maxDuration": 25 } },
+  "rewrites": [{ "source": "/road.svg", "destination": "/api/road" }]
+}

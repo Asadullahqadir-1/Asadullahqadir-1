@@ -49,6 +49,32 @@ def load_weeks():
     return weeks, cal["totalContributions"]
 
 
+def read_page(html):
+    """The same numbers from the public contribution graph, which needs no token."""
+    days = {}
+    for tag in re.findall(r"<td[^>]*data-date=[^>]*>", html):
+        days[re.search(r'\bid="([^"]+)"', tag)[1]] = re.search(r'data-date="([^"]+)"', tag)[1]
+    counts = {}
+    for name, text in re.findall(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>\s*([^<]+)', html):
+        number = re.match(r"([\d,]+) contribution", text)
+        if name in days:
+            counts[days[name]] = int(number[1].replace(",", "")) if number else 0
+    if len(counts) < 300 or len(counts) != len(days):
+        raise ValueError(f"only {len(counts)} of {len(days)} days could be read")
+    weeks = []
+    for day in sorted(counts):
+        if not weeks or dt.date.fromisoformat(day).weekday() == 6:      # a week starts on Sunday
+            weeks.append([day, 0])
+        weeks[-1][1] += counts[day]
+    return weeks, sum(counts.values())
+
+
+def load_page():
+    req = urllib.request.Request(f"https://github.com/users/{USER}/contributions", headers={"User-Agent": "mountain-road"})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        return read_page(r.read().decode("utf-8"))
+
+
 def load_sky():
     try:
         d = http_json(f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
