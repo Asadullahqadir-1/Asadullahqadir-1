@@ -84,8 +84,8 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
+| [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 29&nbsp;Dec |
 | [find-the-human](https://github.com/Asadullahqadir-1/find-the-human)<br/><sub>You are the only human in a chat room with four AIs. Do not get caught.</sub> | JavaScript | 29&nbsp;Dec |
-| [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 28&nbsp;Dec |
 | [writer-critic](https://github.com/Asadullahqadir-1/writer-critic)<br/><sub>Two AI roles work together: one writes, the other marks it, until the draft is good enough.</sub> | Python | 27&nbsp;Dec |
 | [subtitle-translator](https://github.com/Asadullahqadir-1/subtitle-translator)<br/><sub>Translates SRT subtitle files and keeps every timing exactly the same.</sub> | Python | 27&nbsp;Dec |
 | [semantic-cache](https://github.com/Asadullahqadir-1/semantic-cache)<br/><sub>Reuses an AI answer when a new question means the same thing, so repeat questions are instant.</sub> | Python | 27&nbsp;Dec |
@@ -117,10 +117,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-29 12:07 PKT · 52 public repositories · 4 ★</sub>
+<sub>Updated 2026-12-29 22:16 PKT · 52 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/d72e721803e382760c52b96d01c335570faa496c/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/ad044211d897d5523173aaa299bda4d175a50c09/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
