@@ -84,11 +84,11 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
-| [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 30&nbsp;Dec |
-| [pakistan-formats](https://github.com/Asadullahqadir-1/pakistan-formats)<br/><sub>Check and write Pakistani formats in JavaScript: CNIC, mobile numbers, IBAN, lakh and crore</sub> | JavaScript | 29&nbsp;Dec |
-| [urdu-text-kit](https://github.com/Asadullahqadir-1/urdu-text-kit)<br/><sub>Tools for Urdu and Roman Urdu text: cleaning, spelling, transliteration, numbers and search</sub> | Python | 29&nbsp;Dec |
-| [mini-sql](https://github.com/Asadullahqadir-1/mini-sql)<br/><sub>An SQL database built from zero in Python: parser, B-tree indexes, query planner and…</sub> | Python | 29&nbsp;Dec |
-| [tiny-vector-db](https://github.com/Asadullahqadir-1/tiny-vector-db)<br/><sub>A vector database built from zero in NumPy: exact and HNSW search, filters, one-file storage</sub> | Python | 29&nbsp;Dec |
+| [prompt-guard](https://github.com/Asadullahqadir-1/prompt-guard)<br/><sub>Protects AI agents from orders that are hidden in web pages, mails and files</sub> | Python | 30&nbsp;Dec |
+| [graph-rag-mini](https://github.com/Asadullahqadir-1/graph-rag-mini)<br/><sub>Answers questions that need two facts from two files, with a small knowledge graph</sub> | Python | 30&nbsp;Dec |
+| [llm-gateway](https://github.com/Asadullahqadir-1/llm-gateway)<br/><sub>One door in front of many language models: retry, fallback, cache, limits and cost report</sub> | Python | 30&nbsp;Dec |
+| [agent-kit](https://github.com/Asadullahqadir-1/agent-kit)<br/><sub>Build AI agents in plain Python: tools, limits, approval, memory, plans, teams and tests</sub> | Python | 30&nbsp;Dec |
+| [rag-pipeline](https://github.com/Asadullahqadir-1/rag-pipeline)<br/><sub>RAG from scratch in plain Python: three kinds of search, sources in every answer, and honest…</sub> | Python | 30&nbsp;Dec |
 <!--PS:REPOS:END-->
 
 <details>
@@ -99,12 +99,12 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
 | <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 35.2% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 27.2% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 27.0% |
 | <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 19.8% |
-| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.9% |
+| <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.8% |
 | <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 5.0% |
 | <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 3.0% |
-| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.6% |
+| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.9% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.7% |
 | <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
 | <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.2% |
@@ -117,10 +117,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-30 22:00 PKT · 57 public repositories · 4 ★</sub>
+<sub>Updated 2026-12-31 04:38 PKT · 62 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/26c16bc06c9706e19ca188f6e108e5959450b621/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/5a65bd3e5ede8dec458f913a3e0bd49ea9d6d9e6/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
