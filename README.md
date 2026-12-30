@@ -84,11 +84,11 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
-| [tiny-gpt](https://github.com/Asadullahqadir-1/tiny-gpt)<br/><sub>A small GPT built from zero in NumPy: autograd, tokenizer, training and text generation</sub> | — | 29&nbsp;Dec |
-| [ask-your-database](https://github.com/Asadullahqadir-1/ask-your-database)<br/><sub>Ask a SQLite database questions in plain English. It can read your data but never change it.</sub> | Python | 29&nbsp;Dec |
-| [pii-shield](https://github.com/Asadullahqadir-1/pii-shield)<br/><sub>Hides personal details before text reaches an AI model, then puts them back in the answer.</sub> | JavaScript | 29&nbsp;Dec |
-| [web-research-agent](https://github.com/Asadullahqadir-1/web-research-agent)<br/><sub>An AI agent that searches the web, reads pages and answers with sources</sub> | Python | 29&nbsp;Dec |
-| [writer-critic](https://github.com/Asadullahqadir-1/writer-critic)<br/><sub>Two AI roles work together: one writes, the other marks it, until the draft is good enough.</sub> | Python | 29&nbsp;Dec |
+| [pakistan-formats](https://github.com/Asadullahqadir-1/pakistan-formats)<br/><sub>Check and write Pakistani formats in JavaScript: CNIC, mobile numbers, IBAN, lakh and crore</sub> | JavaScript | 29&nbsp;Dec |
+| [urdu-text-kit](https://github.com/Asadullahqadir-1/urdu-text-kit)<br/><sub>Tools for Urdu and Roman Urdu text: cleaning, spelling, transliteration, numbers and search</sub> | Python | 29&nbsp;Dec |
+| [mini-sql](https://github.com/Asadullahqadir-1/mini-sql)<br/><sub>An SQL database built from zero in Python: parser, B-tree indexes, query planner and…</sub> | Python | 29&nbsp;Dec |
+| [tiny-vector-db](https://github.com/Asadullahqadir-1/tiny-vector-db)<br/><sub>A vector database built from zero in NumPy: exact and HNSW search, filters, one-file storage</sub> | Python | 29&nbsp;Dec |
+| [tiny-gpt](https://github.com/Asadullahqadir-1/tiny-gpt)<br/><sub>A small GPT built from zero in NumPy: autograd, tokenizer, training and text generation</sub> | Python | 29&nbsp;Dec |
 <!--PS:REPOS:END-->
 
 <details>
@@ -99,12 +99,12 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
 | <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 35.2% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 27.3% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 27.2% |
 | <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 19.8% |
 | <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.9% |
 | <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 5.0% |
 | <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 3.0% |
-| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.5% |
+| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.6% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.7% |
 | <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
 | <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.2% |
@@ -117,10 +117,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-30 04:38 PKT · 53 public repositories · 4 ★</sub>
+<sub>Updated 2026-12-30 11:26 PKT · 57 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/4ebbc12ce26d0dc60242ea51dfe744ed1b5f4d4e/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/e4a138ab34ce98db8b3fb3e7e1d1f2f8ae4cb868/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
