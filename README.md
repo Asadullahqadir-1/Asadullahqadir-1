@@ -84,11 +84,11 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
+| [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 31&nbsp;Dec |
 | [prompt-guard](https://github.com/Asadullahqadir-1/prompt-guard)<br/><sub>Protects AI agents from orders that are hidden in web pages, mails and files</sub> | Python | 30&nbsp;Dec |
 | [graph-rag-mini](https://github.com/Asadullahqadir-1/graph-rag-mini)<br/><sub>Answers questions that need two facts from two files, with a small knowledge graph</sub> | Python | 30&nbsp;Dec |
 | [llm-gateway](https://github.com/Asadullahqadir-1/llm-gateway)<br/><sub>One door in front of many language models: retry, fallback, cache, limits and cost report</sub> | Python | 30&nbsp;Dec |
 | [agent-kit](https://github.com/Asadullahqadir-1/agent-kit)<br/><sub>Build AI agents in plain Python: tools, limits, approval, memory, plans, teams and tests</sub> | Python | 30&nbsp;Dec |
-| [rag-pipeline](https://github.com/Asadullahqadir-1/rag-pipeline)<br/><sub>RAG from scratch in plain Python: three kinds of search, sources in every answer, and honest…</sub> | Python | 30&nbsp;Dec |
 <!--PS:REPOS:END-->
 
 <details>
@@ -117,10 +117,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-31 11:22 PKT · 62 public repositories · 4 ★</sub>
+<sub>Updated 2026-12-31 22:13 PKT · 62 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/58d92111dd5d9cc72071c929b1188663336654fa/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/58393a0a6af4f4aef423e0dc7cd3e2774f9e5f3e/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
