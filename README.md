@@ -119,11 +119,11 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
-| [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 31&nbsp;Dec |
-| [prompt-guard](https://github.com/Asadullahqadir-1/prompt-guard)<br/><sub>Protects AI agents from orders that are hidden in web pages, mails and files</sub> | Python | 30&nbsp;Dec |
-| [graph-rag-mini](https://github.com/Asadullahqadir-1/graph-rag-mini)<br/><sub>Answers questions that need two facts from two files, with a small knowledge graph</sub> | Python | 30&nbsp;Dec |
-| [llm-gateway](https://github.com/Asadullahqadir-1/llm-gateway)<br/><sub>One door in front of many language models: retry, fallback, cache, limits and cost report</sub> | Python | 30&nbsp;Dec |
-| [agent-kit](https://github.com/Asadullahqadir-1/agent-kit)<br/><sub>Build AI agents in plain Python: tools, limits, approval, memory, plans, teams and tests</sub> | Python | 30&nbsp;Dec |
+| [terminal-chess](https://github.com/Asadullahqadir-1/terminal-chess)<br/><sub>A chess engine in plain Python, no packages. Play it in your terminal</sub> | Python | 31&nbsp;Dec |
+| [snake-evolves](https://github.com/Asadullahqadir-1/snake-evolves)<br/><sub>Small neural nets learn to play Snake by evolution, live in the browser. No teacher, no…</sub> | JavaScript | 31&nbsp;Dec |
+| [tiny-diffusion](https://github.com/Asadullahqadir-1/tiny-diffusion)<br/><sub>How picture generators work, built from zero in NumPy. Noise turns into a heart, a moon or a…</sub> | Python | 31&nbsp;Dec |
+| [rag-doctor](https://github.com/Asadullahqadir-1/rag-doctor)<br/><sub>Your chatbot answered wrong from your documents. This tells you which part failed</sub> | Python | 31&nbsp;Dec |
+| [agent-memory](https://github.com/Asadullahqadir-1/agent-memory)<br/><sub>Long memory for AI agents: short facts that change, fade and can be forgotten. Python and…</sub> | Python | 31&nbsp;Dec |
 <!--PS:REPOS:END-->
 
 <details>
@@ -138,8 +138,8 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 | <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 19.8% |
 | <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.8% |
 | <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 5.0% |
-| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 3.0% |
-| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 1.9% |
+| <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 2.9% |
+| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 2.0% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.7% |
 | <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
 | <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.2% |
@@ -152,10 +152,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2026-12-31 22:13 PKT · 62 public repositories · 4 ★</sub>
+<sub>Updated 2027-01-01 02:03 PKT · 71 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/58393a0a6af4f4aef423e0dc7cd3e2774f9e5f3e/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/5acba85f977b67fc4f209711b34f43a770996023/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
