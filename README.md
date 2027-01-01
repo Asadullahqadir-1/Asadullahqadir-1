@@ -133,11 +133,11 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:REPOS:START-->
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
+| [bots-invent-language](https://github.com/Asadullahqadir-1/bots-invent-language)<br/><sub>Two small neural networks have no common words, so they invent a language</sub> | Python | 01&nbsp;Jan |
+| [llm-rush-hour](https://github.com/Asadullahqadir-1/llm-rush-hour)<br/><sub>What happens inside an AI server when everybody writes at the same time? A simulator, no GPU…</sub> | Python | 01&nbsp;Jan |
+| [watermark-lab](https://github.com/Asadullahqadir-1/watermark-lab)<br/><sub>Hide an invisible signature in AI text, then try to wash it off</sub> | Python | 01&nbsp;Jan |
 | [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 01&nbsp;Jan |
 | [terminal-chess](https://github.com/Asadullahqadir-1/terminal-chess)<br/><sub>A chess engine in plain Python, no packages. Play it in your terminal</sub> | Python | 31&nbsp;Dec |
-| [snake-evolves](https://github.com/Asadullahqadir-1/snake-evolves)<br/><sub>Small neural nets learn to play Snake by evolution, live in the browser. No teacher, no…</sub> | JavaScript | 31&nbsp;Dec |
-| [tiny-diffusion](https://github.com/Asadullahqadir-1/tiny-diffusion)<br/><sub>How picture generators work, built from zero in NumPy. Noise turns into a heart, a moon or a…</sub> | Python | 31&nbsp;Dec |
-| [rag-doctor](https://github.com/Asadullahqadir-1/rag-doctor)<br/><sub>Your chatbot answered wrong from your documents. This tells you which part failed</sub> | Python | 31&nbsp;Dec |
 <!--PS:REPOS:END-->
 
 <details>
@@ -166,10 +166,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2027-01-01 22:25 PKT · 71 public repositories · 4 ★</sub>
+<sub>Updated 2027-01-02 01:17 PKT · 74 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/ab67c2c862996bd1b0301343927fda06246ebb24/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/804eee1502dcba21127584c5d2c2dc0ed86a3c69/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day. The road at the top is drawn live.</sub>
 
