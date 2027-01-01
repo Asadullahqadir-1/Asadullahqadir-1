@@ -22,35 +22,49 @@ Final-semester B.Sc. Artificial Intelligence student at SZABIST Islamabad, gradu
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://github.com/Asadullahqadir-1/llm-rush-hour"><img src="./assets/projects/llm-rush-hour.png" alt="Three plans for the same rush hour. Waiting time is grey, answers are green" width="100%" /></a>
+<h3><a href="https://github.com/Asadullahqadir-1/llm-rush-hour">LLM Rush Hour</a></h3>
+<p>What happens inside an AI server when everybody writes at once? A simulator that compares queues, memory and batching, and tells you how many GPUs you need.</p>
+<p><a href="https://github.com/Asadullahqadir-1/llm-rush-hour">Code</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Asadullahqadir-1/bots-invent-language"><img src="./assets/projects/bots-invent-language.png" alt="Coloured shapes with the invented word for each one" width="100%" /></a>
+<h3><a href="https://github.com/Asadullahqadir-1/bots-invent-language">Bots Invent Language</a></h3>
+<p>Two neural nets have no common words, so they invent some. When children learn from a few words of their parents, the language becomes tidy.</p>
+<p><a href="https://github.com/Asadullahqadir-1/bots-invent-language">Code</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Asadullahqadir-1/watermark-lab"><img src="./assets/projects/watermark-lab.png" alt="Mixed colours in human text, mostly green words in AI text" width="100%" /></a>
+<h3><a href="https://github.com/Asadullahqadir-1/watermark-lab">Watermark Lab</a></h3>
+<p>Hides an invisible signature in AI text, then attacks it. The best one is found after 20 words and survives when half of the words are rewritten.</p>
+<p><a href="https://github.com/Asadullahqadir-1/watermark-lab">Code</a></p>
+</td>
+<td width="50%" valign="top">
 <a href="https://github.com/Asadullahqadir-1/rag-doctor"><img src="./assets/projects/rag-doctor.png" alt="A list of wrong chatbot answers with the cause of each one" width="100%" /></a>
 <h3><a href="https://github.com/Asadullahqadir-1/rag-doctor">RAG Doctor</a></h3>
 <p>A chatbot answered wrong from your documents. This tells you which part failed: a missing document, a bad cut, the search or the model. It needs no AI model to run.</p>
 <p><a href="https://github.com/Asadullahqadir-1/rag-doctor">Code</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/Asadullahqadir-1/tiny-diffusion"><img src="./assets/projects/tiny-diffusion.png" alt="Noise turns into a heart, a moon and a spiral" width="100%" /></a>
 <h3><a href="https://github.com/Asadullahqadir-1/tiny-diffusion">Tiny Diffusion</a></h3>
 <p>How picture generators work, built in NumPy with gradients written by hand. Random dots turn into a heart, a moon or a spiral.</p>
 <p><a href="https://github.com/Asadullahqadir-1/tiny-diffusion">Code</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/Asadullahqadir-1/snake-evolves"><img src="./assets/projects/snake-evolves.png" alt="A long snake on a board, a rising score chart and the cells of its brain" width="100%" /></a>
 <h3><a href="https://github.com/Asadullahqadir-1/snake-evolves">Snake Evolves</a></h3>
 <p>Small neural nets learn to play Snake by evolution, in your browser. No teacher and no libraries. You see the score rise and the brain think.</p>
 <p><a href="https://github.com/Asadullahqadir-1/snake-evolves">Code</a></p>
 </td>
-<td width="50%" valign="top">
-<a href="https://github.com/Asadullahqadir-1/terminal-chess"><img src="./assets/projects/terminal-chess.png" alt="A chess board and the answer of the engine" width="100%" /></a>
-<h3><a href="https://github.com/Asadullahqadir-1/terminal-chess">Terminal Chess</a></h3>
-<p>A chess engine in plain Python with no packages. The rules agree with a separate chess library in all 103,743 positions I compared.</p>
-<p><a href="https://github.com/Asadullahqadir-1/terminal-chess">Code</a></p>
-</td>
 </tr>
 </table>
 
-Also new: [Durable Agent](https://github.com/Asadullahqadir-1/durable-agent), agent runs that survive a crash. [JSON from LLM](https://github.com/Asadullahqadir-1/json-from-llm), repairs the broken JSON of language models. [Tiny Autograd](https://github.com/Asadullahqadir-1/tiny-autograd), the heart of PyTorch in NumPy. [BPE from Zero](https://github.com/Asadullahqadir-1/bpe-from-zero), a tokenizer that works with Urdu.
+Also new: [Terminal Chess](https://github.com/Asadullahqadir-1/terminal-chess), a chess engine in plain Python that agrees with a separate chess library in all 103,743 positions I compared. [Durable Agent](https://github.com/Asadullahqadir-1/durable-agent), agent runs that survive a crash. [JSON from LLM](https://github.com/Asadullahqadir-1/json-from-llm), repairs the broken JSON of language models. [Tiny Autograd](https://github.com/Asadullahqadir-1/tiny-autograd), the heart of PyTorch in NumPy. [BPE from Zero](https://github.com/Asadullahqadir-1/bpe-from-zero), a tokenizer that works with Urdu.
 
 ## Featured projects
 
