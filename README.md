@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/d84dd8847c250ad0fe2f43098db5a2b6b33ac7b4/assets/mountain-road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/e2163f182d207bda29cf192dc89babbbd4d15898/assets/mountain-road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
 
 <sub>The road through my year. Every mountain is one week: the more I contributed, the higher it is.<br/>The sky shows the time and weather in Islamabad when it was last drawn.</sub>
 
@@ -136,8 +136,8 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 | Repository | Language | Last push |
 | :-- | :-- | :-- |
 | [bots-invent-language](https://github.com/Asadullahqadir-1/bots-invent-language)<br/><sub>Two small neural networks have no common words, so they invent a language</sub> | Python | 01&nbsp;Jan |
-| [llm-rush-hour](https://github.com/Asadullahqadir-1/llm-rush-hour)<br/><sub>What happens inside an AI server when everybody writes at the same time? A simulator, no GPU…</sub> | Python | 01&nbsp;Jan |
 | [watermark-lab](https://github.com/Asadullahqadir-1/watermark-lab)<br/><sub>Hide an invisible signature in AI text, then try to wash it off</sub> | Python | 01&nbsp;Jan |
+| [llm-rush-hour](https://github.com/Asadullahqadir-1/llm-rush-hour)<br/><sub>What happens inside an AI server when everybody writes at the same time? A simulator, no GPU…</sub> | Python | 01&nbsp;Jan |
 | [evolving-code](https://github.com/Asadullahqadir-1/evolving-code)<br/><sub>Hares and foxes that live from code nobody wrote. It evolves every day.</sub> | JavaScript | 01&nbsp;Jan |
 | [terminal-chess](https://github.com/Asadullahqadir-1/terminal-chess)<br/><sub>A chess engine in plain Python, no packages. Play it in your terminal</sub> | Python | 31&nbsp;Dec |
 <!--PS:REPOS:END-->
@@ -149,13 +149,13 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <!--PS:LANGS:START-->
 | Book | Stack / Language | Share |
 | :-: | :-- | --: |
-| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 35.2% |
-| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 26.9% |
+| <img src="https://img.shields.io/badge/-%20-61dafb?style=flat-square" height="14" alt="React"/> | React | 35.1% |
+| <img src="https://img.shields.io/badge/-%20-3178c6?style=flat-square" height="14" alt="TypeScript"/> | TypeScript | 26.8% |
 | <img src="https://img.shields.io/badge/-%20-111827?style=flat-square" height="14" alt="Next.js"/> | Next.js | 19.8% |
 | <img src="https://img.shields.io/badge/-%20-DA5B0B?style=flat-square" height="14" alt="Jupyter Notebook"/> | Jupyter Notebook | 6.8% |
 | <img src="https://img.shields.io/badge/-%20-e34c26?style=flat-square" height="14" alt="HTML"/> | HTML | 5.0% |
 | <img src="https://img.shields.io/badge/-%20-f1e05a?style=flat-square" height="14" alt="JavaScript"/> | JavaScript | 3.0% |
-| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 2.0% |
+| <img src="https://img.shields.io/badge/-%20-3572a5?style=flat-square" height="14" alt="Python"/> | Python | 2.2% |
 | <img src="https://img.shields.io/badge/-%20-00ADD8?style=flat-square" height="14" alt="Go"/> | Go | 0.7% |
 | <img src="https://img.shields.io/badge/-%20-b07219?style=flat-square" height="14" alt="Java"/> | Java | 0.4% |
 | <img src="https://img.shields.io/badge/-%20-f34b7d?style=flat-square" height="14" alt="C++"/> | C++ | 0.2% |
@@ -168,10 +168,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2027-01-02 01:20 PKT · 74 public repositories · 4 ★</sub>
+<sub>Updated 2027-01-02 02:18 PKT · 74 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/d84dd8847c250ad0fe2f43098db5a2b6b33ac7b4/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/e2163f182d207bda29cf192dc89babbbd4d15898/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day, like the road at the top.</sub>
 
