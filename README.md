@@ -25,7 +25,7 @@ Final-semester B.Sc. Artificial Intelligence student at SZABIST Islamabad, gradu
 <a href="https://github.com/Asadullahqadir-1/llm-rush-hour"><img src="./assets/projects/llm-rush-hour.png" alt="Three plans for the same rush hour. Waiting time is grey, answers are green" width="100%" /></a>
 <h3><a href="https://github.com/Asadullahqadir-1/llm-rush-hour">LLM Rush Hour</a></h3>
 <p>What happens inside an AI server when everybody writes at once? A simulator that compares queues, memory and batching, and tells you how many GPUs you need.</p>
-<p><a href="https://github.com/Asadullahqadir-1/llm-rush-hour">Code</a></p>
+<p><a href="https://github.com/Asadullahqadir-1/llm-rush-hour">Code</a> · <a href="https://dev.to/asadullahqadir1/my-cache-saved-43-of-the-work-people-waited-20-minutes-472n">Article</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/Asadullahqadir-1/bots-invent-language"><img src="./assets/projects/bots-invent-language.png" alt="Coloured shapes with the invented word for each one" width="100%" /></a>
@@ -115,9 +115,11 @@ Also new: [Terminal Chess](https://github.com/Asadullahqadir-1/terminal-chess), 
 
 More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes MCP Server](https://github.com/Asadullahqadir-1/notes-mcp-server), [Prompt Eval](https://github.com/Asadullahqadir-1/prompt-eval), [AI Code Reviewer](https://github.com/Asadullahqadir-1/ai-code-reviewer)
 
-## Latest article
+## Latest articles
 
-[Half of my agent's tool calls were failing. Fixing them did not make it smarter.](https://dev.to/asadullahqadir1/half-of-my-agents-tool-calls-were-failing-fixing-them-did-not-make-it-smarter-20c5)
+- [My cache saved 43% of the work. People waited 20 minutes.](https://dev.to/asadullahqadir1/my-cache-saved-43-of-the-work-people-waited-20-minutes-472n)
+- [I made a game where four AIs try to find the human](https://dev.to/asadullahqadir1/i-made-a-game-where-four-ais-try-to-find-the-human-2ppc)
+- [Half of my agent's tool calls were failing. Fixing them did not make it smarter.](https://dev.to/asadullahqadir1/half-of-my-agents-tool-calls-were-failing-fixing-them-did-not-make-it-smarter-20c5)
 
 ## Skills
 
