@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/804eee1502dcba21127584c5d2c2dc0ed86a3c69/assets/mountain-road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/d84dd8847c250ad0fe2f43098db5a2b6b33ac7b4/assets/mountain-road.svg" alt="A pixel jeep drives past mountains. Each mountain is one week of my last 12 months on GitHub, and signs show my projects" width="100%" />
 
 <sub>The road through my year. Every mountain is one week: the more I contributed, the higher it is.<br/>The sky shows the time and weather in Islamabad when it was last drawn.</sub>
 
@@ -166,10 +166,10 @@ More: [Hybrid Search](https://github.com/Asadullahqadir-1/hybrid-search), [Notes
 <div align="center">
 
 <!--PS:STAMP:START-->
-<sub>Updated 2027-01-02 01:17 PKT · 74 public repositories · 4 ★</sub>
+<sub>Updated 2027-01-02 01:20 PKT · 74 public repositories · 4 ★</sub>
 <!--PS:STAMP:END-->
 
-<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/804eee1502dcba21127584c5d2c2dc0ed86a3c69/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
+<img src="https://raw.githubusercontent.com/Asadullahqadir-1/Asadullahqadir-1/d84dd8847c250ad0fe2f43098db5a2b6b33ac7b4/assets/pixel-studio.svg" alt="A pixel art room with a desk, a monitor that lists my projects, a bookshelf and a cat" width="100%" />
 
 <sub>My room. It updates a few times a day, like the road at the top.</sub>
 
