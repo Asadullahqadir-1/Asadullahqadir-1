@@ -15,6 +15,8 @@ Final-semester B.Sc. Artificial Intelligence student at SZABIST Islamabad, gradu
 
 [asadullahqadir728@gmail.com](mailto:asadullahqadir728@gmail.com) &nbsp;·&nbsp; [asadullahqadir45@gmail.com](mailto:asadullahqadir45@gmail.com)
 
+<a href="https://woc.codesocial.tech"><img src="./assets/wocs-2026-contributor.png" alt="Winter of Code Social 2026 contributor badge" width="160" /></a>
+
 </div>
 
 ## New: built from zero
