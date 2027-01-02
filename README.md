@@ -8,7 +8,8 @@
 
 **AI Engineer and Full Stack Developer in Islamabad, Pakistan**
 
-I build AI agents, chatbots and the web apps around them.<br/>
+My AI agent was failing 48% of its tool calls. We had a talk. Now it's 14%.<br/>
+I build agents, RAG and AI that doesn't crash out.<br/>
 Final-semester B.Sc. Artificial Intelligence student at SZABIST Islamabad, graduating in January 2027.
 
 [Portfolio](https://www.asadullahqadir.dev) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/asadullahqadir/) &nbsp;·&nbsp; [DEV](https://dev.to/asadullahqadir1) &nbsp;·&nbsp; [X](https://x.com/AsadUllahQadir_)
